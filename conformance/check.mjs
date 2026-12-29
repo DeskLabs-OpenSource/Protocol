@@ -76,8 +76,9 @@ const checks = {
   },
   'CORE-05': async (s) => {
     const before = (await s.getManifest()).link?.id
+    must(before, 'sem manifesto para comparar')
     const r = await s.call('desklabs_get_manifest', { organization_id: uuid(), link_id: uuid() })
-    must(refused(r) || (before && r.structuredContent?.link?.id === before), 'o argumento trocou o vínculo')
+    must(refused(r) || r.structuredContent?.link?.id === before, 'o argumento trocou o vínculo')
   },
   'CORE-06': async (s) => {
     s.hasCredential('revoked')

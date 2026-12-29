@@ -121,6 +121,11 @@ test('adaptador vazio não passa por conforme', async () => {
   assert.equal(conforms(report), false)
 })
 
+test('produto que recusa tudo só passa na recusa sem credencial', async () => {
+  const report = await check('core', { callTool: async () => ({ httpStatus: 401 }), credentials: ['none'] })
+  assert.deepEqual(report.filter((r) => r.status === 'passou').map((r) => r.id), ['CORE-02'])
+})
+
 test('a linha de comando sai com 0, 1 e 2', () => {
   const run = (...args) => spawnSync(process.execPath, [path('../conformance/check.mjs'), ...args], { encoding: 'utf8' })
   const good = run('--profile', 'core', '--target', path('../conformance/reference/peer.mjs'), '--json')
