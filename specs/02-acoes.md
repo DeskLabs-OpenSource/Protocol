@@ -1,0 +1,102 @@
+# 02. Ações, recibo e resultado incerto
+
+Schemas: `context`, `receipt`, `get-receipt.input`, `get-receipt.output`. Onde cada um viaja está em
+[`mcp/README.md`](../mcp/README.md).
+
+## O pedido
+
+Quem pede manda o contexto com uma `idempotency_key` (UUID em minúsculas) por **operação lógica**.
+(contrato)
+
+- A mesma chave vale para toda repetição daquela operação, sempre com o mesmo corpo e a mesma
+  correlação. Por isso chave e corpo são gravados antes do envio. (comprovada)
+- Nova intenção, chave nova, mesmo que os argumentos sejam iguais.
+- `expires_at` diz até quando o receptor pode iniciar o efeito. CONVÉM mandar sempre que uma ação
+  atrasada for pior que nenhuma.
+- `budget` limita o gasto que o pedido pode causar na casa do outro.
+
+## Ordem no receptor
+
+1. Credencial: vínculo, organização e capacidade concedida.
+2. Versão, forma do contexto, cabeçalho igual à chave, `hop`.
+3. **Recibo da chave.** Se existe com o mesmo corpo, devolve; se o corpo ou a ação diferem,
+   `idempotency_conflict`; se está em curso, `idempotency_in_progress`.
+4. `expires_at`, orçamento, aprovação, disponibilidade e outras pré-condições.
+5. Grava a reserva da chave de forma durável.
+6. Executa e grava o recibo. Efeito no próprio banco fica na mesma transação do recibo.
+
+O passo 3 vem antes do 4 porque a repetição de uma marcação encontra o horário ocupado por ela mesma.
+Conferir a agenda primeiro responde "indisponível" a quem já marcou. (comprovada)
+
+O escopo da chave é o vínculo: a mesma chave em outra ação é conflito, já que a consulta recebe só a
+chave. (contrato)
+
+## O recibo
+
+`state` é o trabalho; `outcome` é o efeito.
+
+| `state` | `outcome` possível |
+|---|---|
+| `submitted`, `working`, `input_required` | o que se sabe até agora |
+| `completed` | `applied` ou `not_applied` |
+| `failed` | qualquer um; `error` obrigatório |
+| `canceled` | qualquer um: parte pode ter ocorrido |
+| `rejected` | `not_applied`; `error` obrigatório |
+
+- Aceito não é feito. Mensagem na fila do provedor é `working`, não `completed`. (comprovada)
+- Estado terminal não muda. A exceção é `outcome`, que pode passar de `unknown` a um valor conhecido.
+- Recibo `unknown` não vence enquanto não for resolvido. Os outros duram ao menos `ttl_seconds`, com
+  mínimo de 24 h.
+- O recibo não leva o corpo do pedido nem dado pessoal: só ids opacos.
+- `deduplicated: true` avisa que a resposta veio do recibo guardado.
+
+## Quando a resposta se perde
+
+Tempo esgotado depois do envio, conexão cortada, HTTP 5xx e resposta fora da forma têm o mesmo
+significado: `unknown`. DNS que não resolve, conexão recusada e recusa local antes do envio são
+`not_applied`, porque nada saiu. (comprovada)
+
+```text
+resposta chegou com recibo?
+├─ sim: outcome applied ou not_applied ........ fim
+│       outcome unknown ....................... consultar mais tarde
+└─ não: o efeito é unknown
+   ├─ o receptor tem desklabs_get_receipt? consultar pela chave
+   │  ├─ found: true .......................... usar o recibo
+   │  ├─ found: false, absence_is_proof: true . nada começou até agora; repetir com a mesma chave
+   │  │                                         e o mesmo corpo, ou desistir (ver abaixo)
+   │  └─ found: false, absence_is_proof: false  seguir
+   ├─ a capacidade declara honored: true, dentro de ttl_seconds?
+   │  └─ sim .................................. repetir com a mesma chave e o mesmo corpo
+   ├─ o domínio permite conferir por leitura? .. ler (por exemplo, a agenda) e concluir
+   └─ não .................................... continua unknown: uma pessoa resolve
+```
+
+Nunca: repetir com chave nova, repetir em receptor que não honra a chave, dizer à pessoa que falhou.
+
+**Desistir com segurança.** `absence_is_proof` descreve o instante da consulta. Um pedido atrasado na
+rede ainda pode chegar depois dela. Para concluir `not_applied` em definitivo, quem pede espera passar
+o `expires_at` que mandou e consulta de novo. (contrato)
+
+**Quando declarar `absence_is_proof: true`.** Só se a reserva é gravada antes de qualquer efeito e
+nenhum recibo pode ter sido apagado por prazo ou limpeza. Na dúvida, `false`. Quem pede também não
+confia na ausência depois de `ttl_seconds` contados do primeiro envio.
+
+## Repetir conforme `error.retry`
+
+| Valor | Quem pede |
+|---|---|
+| `never` | para |
+| `same_key` | repete a mesma operação, com espera crescente; se `outcome` é `unknown`, consulta antes |
+| `after_fix` | corrige a causa antes de pedir de novo |
+
+Recusa que volta com recibo encerrou a operação: o recibo fica guardado, e tentar de novo pede chave
+nova. Recusa sem recibo não gastou a chave: corrigida a credencial ou a política, com o mesmo corpo, a
+chave continua a mesma. (contrato)
+
+## Aprovação do lado de quem executa
+
+Se a casa exige aprovação, o recibo volta `submitted`, `not_applied` e
+`approval: {required: true, state: "pending", approval_id}`. O receptor executa quando a pessoa
+aprovar, e quem pediu acompanha pelo recibo. `input_required` fica para quando a pergunta é a quem
+pediu.
