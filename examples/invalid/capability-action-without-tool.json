@@ -1,0 +1,28 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:capability",
+  "why": "Ação sem ferramenta não pode ser chamada.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "name": "appointments.book",
+    "kind": "action",
+    "version": "1",
+    "effect": "reversible",
+    "idempotency": {
+      "honored": true,
+      "ttl_seconds": 86400
+    },
+    "requires_approval": false,
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "starts_at"
+      ],
+      "properties": {
+        "starts_at": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

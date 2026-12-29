@@ -1,0 +1,9 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-receipt.output",
+  "why": "Sem absence_is_proof, quem chama não sabe se a ausência prova algo.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "found": false
+  }
+}

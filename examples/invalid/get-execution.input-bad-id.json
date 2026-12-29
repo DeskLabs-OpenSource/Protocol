@@ -1,0 +1,9 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-execution.input",
+  "why": "O id é um UUID.",
+  "fails_at": "/execution_id",
+  "fails_on": "format",
+  "value": {
+    "execution_id": "42"
+  }
+}

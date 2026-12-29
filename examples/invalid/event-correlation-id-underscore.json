@@ -1,0 +1,22 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:event",
+  "why": "CloudEvents não aceita sublinhado em nome de atributo: é correlationid.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "specversion": "1.0",
+    "id": "00000113-0000-4000-8000-000000000000",
+    "source": "urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "type": "desklabs.link.revoked.v1",
+    "time": "2026-12-29T14:31:02Z",
+    "subject": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "datacontenttype": "application/json",
+    "dataschema": "urn:desklabs:protocol:0.1:event.link.revoked.v1",
+    "hop": 0,
+    "data": {
+      "link_id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+      "reason": "person"
+    },
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10"
+  }
+}

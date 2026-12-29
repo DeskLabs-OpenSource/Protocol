@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.deskcomm.appointment.canceled.v1",
+  "title": "Um compromisso foi cancelado",
+  "type": "object",
+  "required": [
+    "appointment_id",
+    "starts_at",
+    "ends_at"
+  ],
+  "properties": {
+    "appointment_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "event_type_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "contact_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Id do contato no DeskcommCRM. Nome e telefone ficam para a consulta."
+    },
+    "starts_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "ends_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    }
+  }
+}

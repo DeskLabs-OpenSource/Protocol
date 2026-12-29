@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:get-approval.input",
+  "title": "Entrada de desklabs_get_approval",
+  "type": "object",
+  "required": [
+    "approval_id"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Id devolvido no pedido."
+    }
+  }
+}

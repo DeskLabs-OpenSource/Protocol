@@ -1,0 +1,9 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:cancel-execution.input",
+  "why": "Cancelar exige dizer o quê.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "reason": "desistência"
+  }
+}

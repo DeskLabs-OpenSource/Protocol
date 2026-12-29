@@ -1,0 +1,22 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:event",
+  "description": "Evento desklabs.deskcomm.appointment.rescheduled.v1",
+  "value": {
+    "specversion": "1.0",
+    "id": "00000117-0000-4000-8000-000000000000",
+    "source": "urn:desklabs:deskcomm:3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "type": "desklabs.deskcomm.appointment.rescheduled.v1",
+    "time": "2026-12-29T14:31:02Z",
+    "subject": "00000042-0000-4000-8000-000000000000",
+    "datacontenttype": "application/json",
+    "dataschema": "urn:desklabs:protocol:0.1:event.deskcomm.appointment.rescheduled.v1",
+    "correlationid": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 0,
+    "data": {
+      "appointment_id": "00000042-0000-4000-8000-000000000000",
+      "contact_id": "00000055-0000-4000-8000-000000000000",
+      "starts_at": "2027-01-05T13:00:00Z",
+      "ends_at": "2027-01-05T13:30:00Z"
+    }
+  }
+}

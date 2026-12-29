@@ -1,0 +1,8 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-receipt.output",
+  "description": "Ausência que não prova nada",
+  "value": {
+    "found": false,
+    "absence_is_proof": false
+  }
+}

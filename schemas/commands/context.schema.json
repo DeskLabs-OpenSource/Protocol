@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:context",
+  "title": "Contexto da ação",
+  "description": "Viaja em params._meta[\"desklabs.protocol/context\"].",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "idempotency_key",
+    "correlation_id",
+    "hop",
+    "actor"
+  ],
+  "properties": {
+    "protocol_version": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/protocol_version"
+    },
+    "idempotency_key": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Identidade da operação lógica. Igual em toda repetição, com o mesmo corpo."
+    },
+    "correlation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "causation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Causa imediata: id do evento, idempotency_key da ação ou execution_id."
+    },
+    "hop": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/hop"
+    },
+    "expires_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp",
+      "description": "Depois deste instante o receptor não pode iniciar o efeito."
+    },
+    "actor": {
+      "$ref": "urn:desklabs:protocol:0.1:actor"
+    },
+    "budget": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/budget"
+    }
+  }
+}

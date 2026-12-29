@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:capability",
+  "title": "Capacidade",
+  "type": "object",
+  "required": [
+    "name",
+    "kind",
+    "version"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "action",
+        "query",
+        "event"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$",
+      "description": "Versão própria da capacidade, como \"1\"."
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Nome da ferramenta MCP."
+    },
+    "event_type": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/event_type"
+    },
+    "input_schema": {
+      "type": "object",
+      "description": "JSON Schema dos argumentos, no subconjunto descrito em mcp/README.md."
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "none",
+        "reversible",
+        "irreversible"
+      ]
+    },
+    "idempotency": {
+      "type": "object",
+      "required": [
+        "honored"
+      ],
+      "properties": {
+        "honored": {
+          "type": "boolean"
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Por quanto tempo o recibo é lembrado."
+        }
+      },
+      "if": {
+        "required": [
+          "honored"
+        ],
+        "properties": {
+          "honored": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ttl_seconds"
+        ]
+      }
+    },
+    "requires_approval": {
+      "type": "boolean"
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "unit",
+        "estimate"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/unit"
+        },
+        "estimate": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "event"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "event_type"
+        ]
+      },
+      "else": {
+        "required": [
+          "tool"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "action"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "effect",
+          "idempotency",
+          "requires_approval"
+        ]
+      }
+    }
+  ]
+}

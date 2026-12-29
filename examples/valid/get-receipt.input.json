@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-receipt.input",
+  "description": "Consulta pela chave",
+  "value": {
+    "idempotency_key": "8e03978e-40d5-43e8-bc93-6894a57f9324"
+  }
+}

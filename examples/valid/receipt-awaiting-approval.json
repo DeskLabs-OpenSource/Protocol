@@ -1,0 +1,19 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:receipt",
+  "description": "A casa de quem executa vai decidir",
+  "value": {
+    "protocol_version": "0.1.0",
+    "receipt_id": "c1a5b7d2-3e4f-4a6b-8c9d-1e2f3a4b5c6d",
+    "idempotency_key": "8e03978e-40d5-43e8-bc93-6894a57f9324",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "state": "submitted",
+    "outcome": "not_applied",
+    "deduplicated": false,
+    "occurred_at": "2026-12-29T14:31:02Z",
+    "approval": {
+      "required": true,
+      "state": "pending",
+      "approval_id": "a4d1c8b0-7f3e-4b29-9d65-0c1b2a394857"
+    }
+  }
+}

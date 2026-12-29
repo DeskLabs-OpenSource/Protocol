@@ -1,0 +1,25 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:receipt",
+  "why": "O recibo diz unknown e o erro diz not_applied: quem lê o erro repetiria às cegas.",
+  "fails_at": "/error/outcome",
+  "fails_on": "const",
+  "value": {
+    "protocol_version": "0.1.0",
+    "receipt_id": "c1a5b7d2-3e4f-4a6b-8c9d-1e2f3a4b5c6d",
+    "idempotency_key": "8e03978e-40d5-43e8-bc93-6894a57f9324",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "state": "failed",
+    "outcome": "unknown",
+    "deduplicated": false,
+    "occurred_at": "2026-12-29T14:31:02Z",
+    "error": {
+      "type": "urn:desklabs:protocol:0.1:error:outcome_unknown",
+      "title": "outcome_unknown",
+      "status": 504,
+      "detail": "O provedor não confirmou.",
+      "code": "outcome_unknown",
+      "retry": "same_key",
+      "outcome": "not_applied"
+    }
+  }
+}

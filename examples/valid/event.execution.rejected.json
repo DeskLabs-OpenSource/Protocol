@@ -1,0 +1,31 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:event",
+  "description": "Evento desklabs.execution.rejected.v1",
+  "value": {
+    "specversion": "1.0",
+    "id": "00000106-0000-4000-8000-000000000000",
+    "source": "urn:desklabs:deskcomm:3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "type": "desklabs.execution.rejected.v1",
+    "time": "2026-12-29T14:31:02Z",
+    "subject": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+    "datacontenttype": "application/json",
+    "dataschema": "urn:desklabs:protocol:0.1:event.execution.rejected.v1",
+    "correlationid": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 0,
+    "data": {
+      "execution_id": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+      "capability": "media.edit",
+      "state": "rejected",
+      "outcome": "not_applied",
+      "error": {
+        "type": "urn:desklabs:protocol:0.1:error:budget_exceeded",
+        "title": "budget_exceeded",
+        "status": 403,
+        "detail": "O orçamento não cobre o pedido.",
+        "code": "budget_exceeded",
+        "retry": "after_fix",
+        "outcome": "not_applied"
+      }
+    }
+  }
+}

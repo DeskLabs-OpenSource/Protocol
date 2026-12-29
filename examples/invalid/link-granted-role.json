@@ -1,0 +1,12 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:link",
+  "why": "O vínculo concede capacidades nomeadas, e não papel.",
+  "fails_at": "/granted/0",
+  "fails_on": "pattern",
+  "value": {
+    "id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "granted": [
+      "role:manager"
+    ]
+  }
+}

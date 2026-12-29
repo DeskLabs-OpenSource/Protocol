@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-manifest.input",
+  "why": "Argumentos de ferramenta são um objeto.",
+  "fails_at": "",
+  "fails_on": "type",
+  "value": []
+}

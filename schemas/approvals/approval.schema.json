@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:approval",
+  "title": "Aprovação",
+  "description": "Saída das ferramentas de aprovação.",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "state",
+    "content_hash",
+    "correlation_id",
+    "requested_at",
+    "expires_at"
+  ],
+  "properties": {
+    "approval_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "state": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/approval_state"
+    },
+    "content_hash": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/content_hash"
+    },
+    "correlation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "requested_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "decided_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "decided_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Id opaco da pessoa, na casa onde ela decidiu."
+    },
+    "consumed_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp",
+      "description": "Quando a aprovação foi gasta. Só existe depois de approved."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "approved",
+              "denied"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "decided_at",
+          "decided_by"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "consumed_at"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "approved"
+          }
+        }
+      }
+    }
+  ]
+}

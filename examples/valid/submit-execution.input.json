@@ -1,0 +1,11 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:submit-execution.input",
+  "description": "Objetivo delegado",
+  "value": {
+    "capability": "media.edit",
+    "objective": "Editar o vídeo bruto em até 60 segundos.",
+    "resource_ids": [
+      "midia-7"
+    ]
+  }
+}

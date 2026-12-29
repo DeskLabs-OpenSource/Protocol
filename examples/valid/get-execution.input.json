@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-execution.input",
+  "description": "Consulta",
+  "value": {
+    "execution_id": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70"
+  }
+}

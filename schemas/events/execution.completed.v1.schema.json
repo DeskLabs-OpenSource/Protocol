@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.execution.completed.v1",
+  "title": "A execução terminou e o efeito é conhecido",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "state",
+    "outcome"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "capability": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "state": {
+      "const": "completed"
+    },
+    "outcome": {
+      "enum": [
+        "applied",
+        "not_applied"
+      ]
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    }
+  }
+}

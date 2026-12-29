@@ -1,0 +1,17 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:context",
+  "why": "Sem idempotency_key não há como repetir nem consultar.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "protocol_version": "0.1.0",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 0,
+    "expires_at": "2026-12-29T15:00:00Z",
+    "actor": {
+      "product": "deskvoice",
+      "installation_id": "7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10",
+      "agent": "recepcao"
+    }
+  }
+}

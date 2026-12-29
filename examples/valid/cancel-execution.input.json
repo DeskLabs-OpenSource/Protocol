@@ -1,0 +1,8 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:cancel-execution.input",
+  "description": "Cancelamento com motivo",
+  "value": {
+    "execution_id": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+    "reason": "O cliente desistiu."
+  }
+}

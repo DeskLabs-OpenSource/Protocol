@@ -1,0 +1,15 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:approval",
+  "description": "Aprovada e gasta",
+  "value": {
+    "approval_id": "a4d1c8b0-7f3e-4b29-9d65-0c1b2a394857",
+    "state": "approved",
+    "content_hash": "sha256:458b53486db5bcc51681b1d71d16990d66012dd1aad65ec040430bfc8207e31f",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "requested_at": "2026-12-29T14:00:00Z",
+    "expires_at": "2026-12-30T14:00:00Z",
+    "decided_at": "2026-12-29T14:20:00Z",
+    "decided_by": "pessoa-81",
+    "consumed_at": "2026-12-29T14:20:03Z"
+  }
+}

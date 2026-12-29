@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event",
+  "title": "Envelope de evento",
+  "description": "CloudEvents 1.0.2, JSON estruturado, com os atributos que este perfil torna obrigatórios.",
+  "type": "object",
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "time",
+    "datacontenttype",
+    "dataschema",
+    "correlationid",
+    "hop",
+    "data"
+  ],
+  "properties": {
+    "specversion": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Igual ao webhook-id e igual em todo reenvio."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^urn:desklabs:[a-z][a-z0-9-]*:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+      "description": "urn:desklabs:<produto>:<installation_id>:<link_id>"
+    },
+    "type": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/event_type"
+    },
+    "time": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp",
+      "description": "Quando o fato ocorreu, e não quando a mensagem saiu."
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "dataschema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Id opaco do recurso. Nunca telefone, e-mail ou nome."
+    },
+    "correlationid": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "causationid": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "hop": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/hop"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

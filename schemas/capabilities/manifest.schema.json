@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:manifest",
+  "title": "Manifesto",
+  "description": "Saída de desklabs_get_manifest. Só descreve o que a credencial usada alcança.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "product",
+    "installation_id",
+    "link",
+    "capabilities",
+    "limits"
+  ],
+  "properties": {
+    "protocol": {
+      "type": "object",
+      "required": [
+        "version",
+        "compatible",
+        "profiles"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/protocol_version"
+        },
+        "compatible": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:desklabs:protocol:0.1:types#/$defs/protocol_version"
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "description": "Perfis cumpridos. Nome desconhecido é ignorado."
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/product"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "installation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "link": {
+      "$ref": "urn:desklabs:protocol:0.1:link"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:desklabs:protocol:0.1:capability"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_hop"
+      ],
+      "properties": {
+        "max_hop": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/hop",
+          "description": "Maior hop aceito."
+        },
+        "max_event_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_dedup_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requests_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

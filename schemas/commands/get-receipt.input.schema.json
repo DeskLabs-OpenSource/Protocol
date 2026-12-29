@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:get-receipt.input",
+  "title": "Entrada de desklabs_get_receipt",
+  "type": "object",
+  "required": [
+    "idempotency_key"
+  ],
+  "properties": {
+    "idempotency_key": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Chave usada na ação."
+    }
+  }
+}

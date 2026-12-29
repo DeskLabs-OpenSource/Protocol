@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.approval.expired.v1",
+  "title": "O prazo acabou sem decisão",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "state",
+    "content_hash"
+  ],
+  "properties": {
+    "approval_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "state": {
+      "const": "expired"
+    },
+    "content_hash": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/content_hash"
+    },
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:event",
+  "description": "Evento desklabs.deskvoice.call.reported.v1",
+  "value": {
+    "specversion": "1.0",
+    "id": "00000115-0000-4000-8000-000000000000",
+    "source": "urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "type": "desklabs.deskvoice.call.reported.v1",
+    "time": "2026-12-29T14:31:02Z",
+    "subject": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "datacontenttype": "application/json",
+    "dataschema": "urn:desklabs:protocol:0.1:event.deskvoice.call.reported.v1",
+    "correlationid": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 0,
+    "data": {
+      "call_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+      "direction": "inbound",
+      "started_at": "2026-12-29T14:28:00Z",
+      "ended_at": "2026-12-29T14:32:00Z",
+      "duration_seconds": 240,
+      "end_reason": "hangup",
+      "call_outcome": "booked"
+    }
+  }
+}

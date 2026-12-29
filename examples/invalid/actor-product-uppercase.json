@@ -1,0 +1,10 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:actor",
+  "why": "O nome do produto entra no source dos eventos: só minúsculas, números e hífen.",
+  "fails_at": "/product",
+  "fails_on": "pattern",
+  "value": {
+    "product": "DeskVoice",
+    "installation_id": "7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10"
+  }
+}

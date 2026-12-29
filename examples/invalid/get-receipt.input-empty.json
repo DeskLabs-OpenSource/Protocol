@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-receipt.input",
+  "why": "A consulta é pela chave.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {}
+}

@@ -1,0 +1,103 @@
+{
+  "description": "Ferramentas de nome fixo. input_schema e output_schema são os $id dos schemas a servir em tools/list.",
+  "tools": [
+    {
+      "name": "desklabs_get_manifest",
+      "title": "Ler o manifesto",
+      "profile": "core",
+      "description": "Diz o que esta credencial alcança nesta instalação e quais versões do protocolo ela aceita.",
+      "input_schema": "urn:desklabs:protocol:0.1:get-manifest.input",
+      "output_schema": "urn:desklabs:protocol:0.1:manifest",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_get_receipt",
+      "title": "Consultar um recibo",
+      "profile": "actions-receiver",
+      "description": "Diz o que aconteceu com a ação pedida com esta idempotency_key. Usar antes de repetir uma ação cuja resposta se perdeu.",
+      "input_schema": "urn:desklabs:protocol:0.1:get-receipt.input",
+      "output_schema": "urn:desklabs:protocol:0.1:get-receipt.output",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_submit_execution",
+      "title": "Pedir uma execução",
+      "profile": "executions",
+      "description": "Entrega um objetivo a uma capacidade deste produto e devolve a execução criada, sem esperar o fim.",
+      "input_schema": "urn:desklabs:protocol:0.1:submit-execution.input",
+      "output_schema": "urn:desklabs:protocol:0.1:execution",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_get_execution",
+      "title": "Consultar uma execução",
+      "profile": "executions",
+      "description": "Devolve o estado e o efeito conhecido de uma execução.",
+      "input_schema": "urn:desklabs:protocol:0.1:get-execution.input",
+      "output_schema": "urn:desklabs:protocol:0.1:execution",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_cancel_execution",
+      "title": "Cancelar uma execução",
+      "profile": "executions",
+      "description": "Pede o cancelamento. O que já ocorreu não é desfeito.",
+      "input_schema": "urn:desklabs:protocol:0.1:cancel-execution.input",
+      "output_schema": "urn:desklabs:protocol:0.1:execution",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_request_approval",
+      "title": "Pedir aprovação",
+      "profile": "approvals",
+      "description": "Mostra um conteúdo inteiro a uma pessoa desta instalação e devolve o pedido, sem esperar a decisão.",
+      "input_schema": "urn:desklabs:protocol:0.1:request-approval.input",
+      "output_schema": "urn:desklabs:protocol:0.1:approval",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "desklabs_get_approval",
+      "title": "Consultar uma aprovação",
+      "profile": "approvals",
+      "description": "Devolve o estado do pedido de aprovação.",
+      "input_schema": "urn:desklabs:protocol:0.1:get-approval.input",
+      "output_schema": "urn:desklabs:protocol:0.1:approval",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

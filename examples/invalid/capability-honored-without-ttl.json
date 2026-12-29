@@ -1,0 +1,28 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:capability",
+  "why": "Honrar a chave sem dizer por quanto tempo não permite repetir com segurança.",
+  "fails_at": "/idempotency",
+  "fails_on": "required",
+  "value": {
+    "name": "appointments.book",
+    "kind": "action",
+    "version": "1",
+    "tool": "crm_book_appointment",
+    "effect": "reversible",
+    "idempotency": {
+      "honored": true
+    },
+    "requires_approval": false,
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "starts_at"
+      ],
+      "properties": {
+        "starts_at": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

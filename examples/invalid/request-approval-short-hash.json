@@ -1,0 +1,12 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:request-approval.input",
+  "why": "content_hash é sha256: seguido de 64 dígitos.",
+  "fails_at": "/content_hash",
+  "fails_on": "minLength",
+  "value": {
+    "title": "Publicar vídeo",
+    "content": "Publicar o vídeo do cliente com a versão 3 do roteiro.",
+    "content_hash": "sha256:abc",
+    "expires_at": "2026-12-30T14:00:00Z"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:types",
+  "title": "Tipos comuns",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+      "description": "UUID em minúsculas, comparável byte a byte."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "RFC 3339 em UTC, com Z."
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$",
+      "description": "Versão (0.1.0) ou linha (0.1). A comparação usa só a linha."
+    },
+    "product": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 40,
+      "description": "Nome curto do produto, igual ao que aparece no source dos eventos."
+    },
+    "capability_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+      "maxLength": 80
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^desklabs(\\.[a-z][a-z0-9_]*){2,}\\.v[1-9][0-9]*$",
+      "maxLength": 120
+    },
+    "hop": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Travessias entre produtos desde a origem. Zero quando a origem é uma pessoa ou um relógio."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "working",
+        "input_required",
+        "completed",
+        "failed",
+        "canceled",
+        "rejected"
+      ],
+      "description": "Estado do trabalho. Os quatro últimos são terminais e imutáveis."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "applied",
+        "not_applied",
+        "unknown"
+      ],
+      "description": "Efeito no mundo, separado do estado do trabalho."
+    },
+    "approval_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "denied",
+        "expired",
+        "canceled"
+      ]
+    },
+    "retry": {
+      "type": "string",
+      "enum": [
+        "never",
+        "same_key",
+        "after_fix"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 40,
+      "description": "Unidade inteira, como usd_cents ou tokens."
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "unit",
+        "limit"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Id opaco. Nunca telefone, e-mail ou nome."
+        }
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 dos bytes UTF-8 do conteúdo mostrado."
+    }
+  }
+}

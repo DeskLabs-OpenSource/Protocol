@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:actor",
+  "title": "Quem pede",
+  "type": "object",
+  "required": [
+    "product",
+    "installation_id"
+  ],
+  "properties": {
+    "product": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/product"
+    },
+    "installation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Id ou nome técnico do agente. Informação para auditoria; não autoriza nada."
+    },
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Execução que originou o pedido, na casa de quem pede."
+    }
+  }
+}

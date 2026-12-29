@@ -1,0 +1,12 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:submit-execution.input",
+  "why": "Execução sem objetivo não tem como terminar.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "capability": "media.edit",
+    "resource_ids": [
+      "midia-7"
+    ]
+  }
+}

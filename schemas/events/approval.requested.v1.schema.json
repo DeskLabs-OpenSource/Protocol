@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.approval.requested.v1",
+  "title": "Uma aprovação foi pedida",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "state",
+    "content_hash",
+    "expires_at"
+  ],
+  "properties": {
+    "approval_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "state": {
+      "const": "pending"
+    },
+    "content_hash": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/content_hash"
+    },
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "expires_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:request-approval.input",
+  "description": "Pedido com o texto inteiro e o hash dele",
+  "value": {
+    "title": "Publicar vídeo",
+    "content": "Publicar o vídeo do cliente com a versão 3 do roteiro.",
+    "content_hash": "sha256:458b53486db5bcc51681b1d71d16990d66012dd1aad65ec040430bfc8207e31f",
+    "expires_at": "2026-12-30T14:00:00Z"
+  }
+}

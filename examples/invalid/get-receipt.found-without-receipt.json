@@ -1,0 +1,10 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-receipt.output",
+  "why": "found true sem recibo não informa nada.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {
+    "found": true,
+    "absence_is_proof": false
+  }
+}

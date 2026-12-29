@@ -1,0 +1,138 @@
+{
+  "description": "Códigos de erro com status, retry e outcome padrão. O valor que vem na mensagem vale mais que o padrão.",
+  "codes": [
+    {
+      "code": "invalid_request",
+      "status": 400,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "Forma ou combinação de campos inválida, inclusive chave do cabeçalho diferente da do contexto."
+    },
+    {
+      "code": "unauthenticated",
+      "status": 401,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "Credencial ausente, desconhecida ou revogada."
+    },
+    {
+      "code": "forbidden",
+      "status": 403,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "A credencial é válida e não alcança esta capacidade."
+    },
+    {
+      "code": "not_found",
+      "status": 404,
+      "retry": "never",
+      "outcome": "not_applied",
+      "meaning": "O recurso não existe para esta credencial."
+    },
+    {
+      "code": "unsupported_version",
+      "status": 400,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "Não há linha de versão em comum."
+    },
+    {
+      "code": "capability_unavailable",
+      "status": 409,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "A capacidade existe, mas está desligada ou mal configurada nesta instalação."
+    },
+    {
+      "code": "idempotency_conflict",
+      "status": 409,
+      "retry": "never",
+      "outcome": "not_applied",
+      "meaning": "A chave já foi usada com outro corpo ou em outra ação. Este pedido não teve efeito; o anterior pode ter tido."
+    },
+    {
+      "code": "idempotency_in_progress",
+      "status": 409,
+      "retry": "same_key",
+      "outcome": "unknown",
+      "meaning": "O pedido original com esta chave ainda está em curso."
+    },
+    {
+      "code": "approval_required",
+      "status": 403,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "Falta aprovação e nenhum pedido foi aberto."
+    },
+    {
+      "code": "approval_expired",
+      "status": 403,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "O prazo da aprovação acabou sem decisão favorável."
+    },
+    {
+      "code": "approval_denied",
+      "status": 403,
+      "retry": "never",
+      "outcome": "not_applied",
+      "meaning": "Uma pessoa negou."
+    },
+    {
+      "code": "budget_exceeded",
+      "status": 403,
+      "retry": "after_fix",
+      "outcome": "not_applied",
+      "meaning": "O orçamento informado ou o da casa não cobre o pedido."
+    },
+    {
+      "code": "rate_limited",
+      "status": 429,
+      "retry": "same_key",
+      "outcome": "not_applied",
+      "meaning": "Volume acima do limite. Respeitar Retry-After."
+    },
+    {
+      "code": "hop_limit_exceeded",
+      "status": 409,
+      "retry": "never",
+      "outcome": "not_applied",
+      "meaning": "A cadeia passou do teto de saltos."
+    },
+    {
+      "code": "expired",
+      "status": 410,
+      "retry": "never",
+      "outcome": "not_applied",
+      "meaning": "expires_at já passou. Se a intenção continua, é outra operação, com outra chave."
+    },
+    {
+      "code": "canceled",
+      "status": 409,
+      "retry": "never",
+      "outcome": "unknown",
+      "meaning": "O trabalho foi cancelado. Parte do efeito pode ter ocorrido."
+    },
+    {
+      "code": "peer_unavailable",
+      "status": 502,
+      "retry": "same_key",
+      "outcome": "not_applied",
+      "meaning": "O pedido não chegou a sair: DNS, conexão recusada ou guarda de rede."
+    },
+    {
+      "code": "outcome_unknown",
+      "status": 504,
+      "retry": "same_key",
+      "outcome": "unknown",
+      "meaning": "O pedido saiu e não há confirmação. Consultar o recibo antes de repetir."
+    },
+    {
+      "code": "internal",
+      "status": 500,
+      "retry": "same_key",
+      "outcome": "unknown",
+      "meaning": "Falha do receptor sem confirmação do efeito."
+    }
+  ]
+}

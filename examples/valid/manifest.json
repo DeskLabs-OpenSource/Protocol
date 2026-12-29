@@ -1,0 +1,64 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:manifest",
+  "description": "Manifesto visto pela credencial do outro produto",
+  "value": {
+    "protocol": {
+      "version": "0.1.0",
+      "compatible": [
+        "0.1.0"
+      ],
+      "profiles": [
+        "core",
+        "actions-receiver"
+      ]
+    },
+    "product": {
+      "name": "deskcomm",
+      "version": "1.0.0"
+    },
+    "installation_id": "3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506",
+    "link": {
+      "id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+      "granted": [
+        "appointments.book",
+        "appointments.created"
+      ],
+      "expires_at": "2027-06-30T00:00:00Z"
+    },
+    "capabilities": [
+      {
+        "name": "appointments.book",
+        "kind": "action",
+        "version": "1",
+        "tool": "crm_book_appointment",
+        "effect": "reversible",
+        "idempotency": {
+          "honored": true,
+          "ttl_seconds": 86400
+        },
+        "requires_approval": false,
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "starts_at"
+          ],
+          "properties": {
+            "starts_at": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "appointments.created",
+        "kind": "event",
+        "version": "1",
+        "event_type": "desklabs.deskcomm.appointment.created.v1"
+      }
+    ],
+    "limits": {
+      "max_hop": 5,
+      "event_dedup_seconds": 604800
+    }
+  }
+}

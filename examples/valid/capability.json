@@ -1,0 +1,27 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:capability",
+  "description": "Ação que honra a chave por 24 h",
+  "value": {
+    "name": "appointments.book",
+    "kind": "action",
+    "version": "1",
+    "tool": "crm_book_appointment",
+    "effect": "reversible",
+    "idempotency": {
+      "honored": true,
+      "ttl_seconds": 86400
+    },
+    "requires_approval": false,
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "starts_at"
+      ],
+      "properties": {
+        "starts_at": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

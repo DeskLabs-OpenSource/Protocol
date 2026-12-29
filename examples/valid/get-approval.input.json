@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-approval.input",
+  "description": "Consulta",
+  "value": {
+    "approval_id": "a4d1c8b0-7f3e-4b29-9d65-0c1b2a394857"
+  }
+}

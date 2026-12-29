@@ -1,0 +1,18 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:context",
+  "why": "O instante precisa estar em UTC, com Z.",
+  "fails_at": "/expires_at",
+  "fails_on": "pattern",
+  "value": {
+    "protocol_version": "0.1.0",
+    "idempotency_key": "8e03978e-40d5-43e8-bc93-6894a57f9324",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 0,
+    "expires_at": "2026-12-29T12:00:00-03:00",
+    "actor": {
+      "product": "deskvoice",
+      "installation_id": "7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10",
+      "agent": "recepcao"
+    }
+  }
+}

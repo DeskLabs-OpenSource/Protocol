@@ -1,0 +1,27 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:event",
+  "description": "Evento desklabs.execution.completed.v1",
+  "value": {
+    "specversion": "1.0",
+    "id": "00000103-0000-4000-8000-000000000000",
+    "source": "urn:desklabs:deskcomm:3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+    "type": "desklabs.execution.completed.v1",
+    "time": "2026-12-29T14:31:02Z",
+    "subject": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+    "datacontenttype": "application/json",
+    "dataschema": "urn:desklabs:protocol:0.1:event.execution.completed.v1",
+    "correlationid": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "hop": 1,
+    "causationid": "8e03978e-40d5-43e8-bc93-6894a57f9324",
+    "data": {
+      "execution_id": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+      "capability": "media.edit",
+      "state": "completed",
+      "outcome": "applied",
+      "resource": {
+        "type": "media",
+        "id": "midia-9"
+      }
+    }
+  }
+}

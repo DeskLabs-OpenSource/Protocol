@@ -1,0 +1,5 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-manifest.input",
+  "description": "Sem argumentos",
+  "value": {}
+}

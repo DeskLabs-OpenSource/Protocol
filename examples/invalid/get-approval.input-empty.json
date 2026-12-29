@@ -1,0 +1,7 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:get-approval.input",
+  "why": "A consulta é pelo id.",
+  "fails_at": "",
+  "fails_on": "required",
+  "value": {}
+}
