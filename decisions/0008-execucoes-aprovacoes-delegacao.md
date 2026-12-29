@@ -22,6 +22,5 @@ delegação acrescenta mãe, orçamento e teto de saltos, e fica marcada como ex
 **Rever quando.** um produto usar delegação de verdade, ou MCP Tasks estiver nos clientes que a família usa. Se em três
 casos reais ninguém precisar de `desklabs_submit_execution`, retirar.
 
-**Evidência.** Aprovação: um produto prende a decisão ao conteúdo de forma durável e o outro tem pedido, prazo e canal;
-um caminho mostra até 1000 caracteres e executa o resto. Execução e delegação entre produtos: não
-exercitadas.
+**Evidência.** Aprovação: um produto prende a decisão ao conteúdo de forma durável, e o outro tem pedido, prazo e
+canal. A regra junta as duas metades. Execução e delegação entre produtos: não exercitadas.

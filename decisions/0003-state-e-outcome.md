@@ -25,5 +25,4 @@ para explicar.
 **Rever quando.** não previsto.
 
 **Evidência.** Os dois produtos já tiveram de criar o conceito em separado (`outcome: "unknown"` no DeskVoice,
-`resultado_incerto` no DeskcommCRM). Leitura de código mostrou caminhos que ainda registram como falha um
-envio que pode ter saído, inclusive um recibo guardado por 24 h.
+`resultado_incerto` no DeskcommCRM). Onde o campo não existe, a falta de resposta acaba registrada como falha.

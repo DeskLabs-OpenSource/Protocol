@@ -87,5 +87,5 @@ implementa:
 O texto do MCP avisa que, perdida a resposta de um `tools/call`, a ferramenta pode já ter rodado. É essa
 lacuna que o recibo fecha.
 
-Exercitado: o par de referência, em memória, sem transporte MCP. Não exercitado: servidor real em
-qualquer das revisões.
+Exercitado: o par de referência, em memória, sem transporte MCP; e, em bancada, o servidor MCP do DeskcommCRM por
+HTTP, chamado pelo DeskVoice, com contexto, recibo e consulta. Não exercitado: servidor na revisão 2026-07-28.

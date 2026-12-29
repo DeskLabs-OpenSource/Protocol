@@ -22,5 +22,5 @@ credencial alcança.
 
 **Rever quando.** houver três ou mais produtos ligados na mesma instalação, ou terceiros pedindo vínculo.
 
-**Evidência.** Leitura do conector do DeskVoice: usa sete ferramentas e quatro rotas do DeskcommCRM, e a tela oferece
-só papéis que alcançam muito mais, como configurar automações.
+**Evidência.** Leitura do conector do DeskVoice: usa sete ferramentas e quatro rotas do DeskcommCRM, uma fração do que
+um papel do produto alcança.

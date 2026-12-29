@@ -1,6 +1,7 @@
 # DeskLabs Protocol
 
-Versão 0.1.0, experimental.
+Versão 0.1.0, **experimental**: a forma pode mudar na linha 0.2. O que foi medido e o que não foi está em
+[Estado](#estado).
 
 Um conjunto pequeno de regras para dois produtos, instalados em separado, pedirem ações um ao outro,
 contarem fatos e descobrirem o que aconteceu quando a resposta se perde.
@@ -46,6 +47,15 @@ O que o verificador não alcança tem a prova descrita em
 
 ## Como adotar
 
+Precisa de Node 22 ou mais novo só para rodar o verificador e os testes. Comece pela versão publicada, e não pela
+`main`:
+
+```bash
+git clone --branch v0.1.0 https://github.com/DeskLabs-OpenSource/Protocol.git
+cd Protocol && npm ci && npm test
+node conformance/check.mjs --profile actions-receiver --target conformance/reference/peer.mjs  # o par de referência
+```
+
 1. Leia [`specs/01-visao.md`](specs/01-visao.md) e escolha o menor perfil que resolve o seu caso.
 2. Copie `schemas/` da versão escolhida para dentro do produto, com o arquivo `SOMAS`, e confira a
    soma num teste (`cd schemas && shasum -a 256 -c SOMAS`).
@@ -54,12 +64,12 @@ O que o verificador não alcança tem a prova descrita em
 4. Escreva um adaptador e rode o verificador contra o produto em execução:
 
    ```bash
-   npm ci
    node conformance/check.mjs --profile actions-receiver --target /caminho/adaptador.mjs
    ```
 
 5. Chegue ao veredito `conforme` (saída 0; a 3 é `incompleto`), anexe a prova de cada exigência manual
-   listada e só então declare o perfil no manifesto.
+   listada e só então publique o perfil no manifesto. CORE-07 confere a declaração, então a instalação de teste já
+   o declara durante a prova; a versão que vai aos usuários, só depois.
 
 A interface do adaptador está em [`conformance/README.md`](conformance/README.md). Quem não usa
 Node pode seguir os vetores JSON de `conformance/vectors/` no próprio teste.
@@ -68,7 +78,14 @@ Node pode seguir os vetores JSON de `conformance/vectors/` no próprio teste.
 
 - Schemas, exemplos, vetores e verificador: exercitados por `npm test`, contra um par de referência em
   memória e variantes sabotadas dele.
-- Entre dois produtos reais: **não exercitado** nesta versão.
+- Entre dois produtos reais: **adoção parcial, só na agenda**, e nenhum perfil declarado. O DeskcommCRM devolve
+  recibo e manifesto ([PR 7375](https://github.com/melgarafael/DeskcommCRM/pull/7375)), e o DeskVoice manda o
+  contexto e consulta o recibo ([PR 868](https://github.com/DeskLabs-OpenSource/DeskVoice/pull/868)). Os dois
+  conversaram por HTTP numa bancada com banco de verdade e dados sintéticos: resposta perdida, repetição, token
+  revogado e processo morto. Em instalação de uso diário: não medido. O estado de cada adoção está no pull request.
+- Verificador contra produto real: já rodou contra o conector de agenda do DeskVoice, com o receptor falso, e nem
+  toda exigência passou. Nenhum produto tem veredito `conforme`.
+- Outra linguagem: os exemplos deram o mesmo resultado num validador em Python. Não há implementação fora do JavaScript.
 - Eventos: nenhum produto emite no formato do perfil. O campo `emitter` de
   [`schemas/events/catalog.json`](schemas/events/catalog.json) diz o que existe hoje para cada tipo.
 - `delegation` não tem uso em produto. A forma pode mudar.
@@ -87,4 +104,5 @@ Node pode seguir os vetores JSON de `conformance/vectors/` no próprio teste.
 | `examples/` | mensagens válidas e inválidas, com o motivo |
 | `decisions/` | por que é assim |
 
-Licença [MIT](LICENSE).
+O que muda em cada versão está no [`CHANGELOG.md`](CHANGELOG.md). Para propor mudança, [`CONTRIBUTING.md`](CONTRIBUTING.md);
+para relatar falha de segurança, [`SECURITY.md`](SECURITY.md). Licença [MIT](LICENSE).
