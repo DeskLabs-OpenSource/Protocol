@@ -43,7 +43,7 @@ Use uma instalação de teste: o verificador cria, repete e cancela trabalho de 
 ## O adaptador
 
 Um módulo cujo `default` é uma função, assíncrona ou não, que devolve um objeto. Tudo é opcional; o que
-falta vira `não medido`. Só `action.exclusive`, `otherAction` e `uncertainAction`
+falta vira `não medido`. Só `action.exclusive`, `otherAction`, `uncertainAction` e `causedActions`
 aceitam `false`, que declara que o produto não tem o caso e vira `não se aplica`: por exemplo,
 `uncertainAction: false` quando todo efeito é no próprio banco.
 
@@ -60,6 +60,8 @@ aceitam `false`, que declara que o produto não tem o caso e vira `não se aplic
 | `producer` | `{secret}` | produtor |
 | `runAction(peer, {cause})` | faz o produto pedir uma ação usando `peer.callTool` no lugar da rede e devolve `{outcome}`: o que o produto concluiu | chamador |
 | `callerTool`, `callerReply(args, name)` | nome da ferramenta e resposta de domínio que o produto espera do outro lado | chamador |
+| `callerResource` | `{type, id}` que o recibo `applied` do outro lado leva em `resource`, para o produto que só conclui sabendo qual registro foi criado | chamador |
+| `causedActions` | `false` se nenhuma ação do produto nasce de mensagem recebida de outro produto | chamador |
 | `execution` | argumentos de `desklabs_submit_execution` para um trabalho que não termine sozinho em segundos | execuções, delegação |
 | `restart()` | reinicia o produto | execuções |
 | `budget` | orçamento aceito; padrão `{unit: "usd_cents", limit: 500}` | delegação |

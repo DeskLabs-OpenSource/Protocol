@@ -5,7 +5,7 @@ import test from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { check, conforms, pending, proved, requirements, verdict } from '../conformance/check.mjs'
-import { CONTEXT } from '../conformance/lib.mjs'
+import { CONTEXT, RECEIPT } from '../conformance/lib.mjs'
 import connect from '../conformance/reference/peer.mjs'
 
 const profiles = [...new Set(requirements.map((r) => r.profile))]
@@ -161,6 +161,23 @@ test('caso que o produto não tem é declarado com false, e não fica pendente',
   assert.equal(verdict(report), 'conforme')
   assert.equal(report.find((r) => r.id === 'ACTIONS-RECEIVER-12').status, 'não se aplica')
   assert.equal(verdict(await check('events-consumer', { ...peer, deliverEvent: false })), 'incompleto') // só os casos opcionais aceitam false
+})
+
+test('quem chama declara o recurso que espera no recibo e que não age por mensagem recebida', async () => {
+  const peer = await connect(), seen = []
+  // Um chamador que só conclui sabendo qual registro nasceu.
+  const runAction = (outside, options) => peer.runAction({ callTool: async (name, ...rest) => {
+    const result = await outside.callTool(name, ...rest), receipt = result.structuredContent?.receipt ?? result._meta?.[RECEIPT]
+    if (receipt) { seen.push(receipt.resource?.id); if (!receipt.resource) receipt.outcome = 'unknown' }
+    return result
+  } }, options)
+  const status = async (target, id) => (await check('actions-caller', { ...peer, runAction, ...target })).find((r) => r.id === id).status
+  assert.equal(await status({}, 'ACTIONS-CALLER-03'), 'falhou')
+  assert.equal(await status({ callerResource: { type: 'slot', id: 's-1' } }, 'ACTIONS-CALLER-03'), 'passou')
+  assert.equal(await status({ callerResource: { type: 'slot', id: 's-1' } }, 'ACTIONS-CALLER-05'), 'passou')
+  assert.ok(seen.includes('s-1') && seen.includes(undefined))
+  assert.equal(await status({ causedActions: false }, 'ACTIONS-CALLER-06'), 'não se aplica')
+  assert.equal(await status({}, 'ACTIONS-CALLER-06'), 'passou')
 })
 
 test('produto que recusa tudo só passa na recusa sem credencial', async () => {

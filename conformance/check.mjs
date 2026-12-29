@@ -21,7 +21,7 @@ class NotMeasured extends Error {}
 class NotApplicable extends Error {}
 const must = (condition, message) => { if (!condition) throw new Failure(message) }
 // Só nestes `false` declara que o produto não tem o caso. Nos demais, a falta é sempre `não medido`.
-const OPTIONAL = new Set(['uncertainAction', 'otherAction', 'action.exclusive'])
+const OPTIONAL = new Set(['uncertainAction', 'otherAction', 'action.exclusive', 'causedActions'])
 const need = (value, name) => {
   if (value === false && OPTIONAL.has(name)) throw new NotApplicable(`o adaptador declara que o produto não tem ${name}`)
   if (value === undefined || value === null || value === false) throw new NotMeasured(`o adaptador não oferece ${name}`)
@@ -172,6 +172,7 @@ const checks = {
     must(sent.every((c) => c.key === sent[0].key), 'repetiu com chave nova')
   },
   'ACTIONS-CALLER-06': async (s) => {
+    need(s.target.causedActions ?? true, 'causedActions')
     const cause = { correlation_id: uuid(), causation_id: uuid(), hop: 1 }
     const context = (await act(s, {}, cause)).sent[0]?.context
     must(context?.correlation_id === cause.correlation_id, 'correlation_id não foi copiado')
@@ -292,6 +293,7 @@ async function act(s, plan, cause) {
   const receipt = (context) => ({
     protocol_version: VERSION, receipt_id: uuid(), idempotency_key: context?.idempotency_key, correlation_id: context?.correlation_id,
     state: plan.unknown ? 'working' : 'completed', outcome: plan.unknown ? 'unknown' : 'applied', deduplicated: false, occurred_at: new Date().toISOString(),
+    ...(s.target.callerResource && !plan.unknown && { resource: s.target.callerResource }),
   })
   const lost = () => Object.assign(new Error('a resposta se perdeu'), { code: 'ETIMEDOUT' })
   const peer = {
