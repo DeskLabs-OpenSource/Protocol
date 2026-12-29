@@ -1,0 +1,209 @@
+{
+  "description": "Passos contra um consumidor de eventos. Cada vetor começa com ids novos. reactions é quantas reações o passo acrescentou.",
+  "vectors": [
+    {
+      "id": "valid",
+      "requirement": "EVENTS-CONSUMER-01",
+      "title": "evento válido",
+      "steps": [
+        {
+          "id": "e1",
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate",
+      "requirement": "EVENTS-CONSUMER-02",
+      "title": "duplicado",
+      "steps": [
+        {
+          "id": "e1",
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        },
+        {
+          "id": "e1",
+          "expect": {
+            "status": "2xx",
+            "reactions": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-type",
+      "requirement": "EVENTS-CONSUMER-03",
+      "title": "tipo desconhecido",
+      "steps": [
+        {
+          "id": "e1",
+          "envelope": {
+            "type": "desklabs.future.thing.happened.v1",
+            "dataschema": "urn:desklabs:protocol:0.1:event.future.thing.happened.v1"
+          },
+          "expect": {
+            "status": "2xx",
+            "reactions": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-fields",
+      "requirement": "EVENTS-CONSUMER-04",
+      "title": "campo desconhecido",
+      "steps": [
+        {
+          "id": "e1",
+          "envelope": {
+            "futureattribute": "x"
+          },
+          "data": {
+            "future_field": {
+              "nested": true
+            }
+          },
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stale-timestamp",
+      "requirement": "EVENTS-CONSUMER-05",
+      "title": "carimbo vencido",
+      "steps": [
+        {
+          "id": "e1",
+          "timestamp_offset": -301,
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        },
+        {
+          "id": "e1",
+          "timestamp_offset": 330,
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        },
+        {
+          "id": "e1",
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tampered",
+      "requirement": "EVENTS-CONSUMER-06",
+      "title": "corpo alterado",
+      "steps": [
+        {
+          "id": "e1",
+          "tamper": true,
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        },
+        {
+          "id": "e1",
+          "signed_with": [
+            "wrong"
+          ],
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        },
+        {
+          "id": "e1",
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotation",
+      "requirement": "EVENTS-CONSUMER-07",
+      "title": "rotação de segredo",
+      "steps": [
+        {
+          "id": "e1",
+          "signed_with": [
+            "wrong",
+            "right"
+          ],
+          "expect": {
+            "status": "2xx",
+            "reactions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "id-mismatch",
+      "requirement": "EVENTS-CONSUMER-08",
+      "title": "webhook-id diferente do id",
+      "steps": [
+        {
+          "id": "e1",
+          "webhook_id": "e2",
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hop-over-limit",
+      "requirement": "EVENTS-CONSUMER-09",
+      "title": "salto acima do teto",
+      "steps": [
+        {
+          "id": "e1",
+          "envelope": {
+            "hop": "$max_hop+1"
+          },
+          "expect": {
+            "status": "2xx",
+            "reactions": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foreign-source",
+      "requirement": "EVENTS-CONSUMER-10",
+      "title": "source de outro vínculo",
+      "steps": [
+        {
+          "id": "e1",
+          "envelope": {
+            "source": "urn:desklabs:outro:00000000-0000-4000-8000-000000000001:00000000-0000-4000-8000-000000000002"
+          },
+          "expect": {
+            "status": "4xx",
+            "reactions": 0
+          }
+        }
+      ]
+    }
+  ]
+}

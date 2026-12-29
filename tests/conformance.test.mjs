@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { check, conforms, proved, requirements } from '../conformance/check.mjs'
+import connect from '../conformance/reference/peer.mjs'
+
+const profiles = [...new Set(requirements.map((r) => r.profile))]
+const path = (p) => fileURLToPath(new URL(p, import.meta.url))
+
+test('todo ID é único, bem formado, e toda exigência tem prova', () => {
+  assert.equal(new Set(requirements.map((r) => r.id)).size, requirements.length)
+  for (const r of requirements) {
+    assert.match(r.id, new RegExp(`^${r.profile.toUpperCase()}-\\d{2}$`))
+    assert.ok(['MUST', 'SHOULD'].includes(r.level), r.id)
+    assert.ok(['comprovada', 'identidade', 'contrato', 'experimental'].includes(r.class), r.id)
+    if (r.proof.by === 'manual') assert.ok(r.proof.how?.length > 20 && !proved.has(r.id), `${r.id}: prova manual sem descrição ou com verificação esquecida`)
+    else assert.ok(r.proof.by === 'check' && proved.has(r.id), `${r.id}: sem verificação`)
+  }
+  for (const id of proved) assert.ok(requirements.some((r) => r.id === id), `verificação sem exigência: ${id}`)
+})
+
+for (const profile of profiles) {
+  test(`o par de referência cumpre ${profile}`, async () => {
+    const report = await check(profile, await connect())
+    assert.deepEqual(report.filter((r) => r.status === 'falhou'), [])
+    const unexpected = report.filter((r) => r.status === 'não medido' && requirements.find((q) => q.id === r.id).proof.by !== 'manual' && r.id !== 'CORE-04')
+    assert.deepEqual(unexpected, [])
+    assert.ok(conforms(report))
+  })
+}
+
+// sabotagem -> [perfil, IDs que caem]
+const sabotages = {
+  'bad-manifest': ['core', ['CORE-01', 'CORE-03', 'CORE-08']],
+  'open-door': ['core', ['CORE-02']],
+  'manifest-needs-version': ['core', ['CORE-03']],
+  'bad-error': ['executions', ['CORE-04']],
+  'org-from-args': ['core', ['CORE-05']],
+  'revoked-accepted': ['core', ['CORE-06']],
+  'outside-granted': ['core', ['CORE-07']],
+  'undeclared-profile': ['approvals', ['CORE-07']],
+  'strict-meta': ['core', ['CORE-08']],
+  'bad-envelope': ['events-producer', ['EVENTS-PRODUCER-01']],
+  'bad-data': ['events-producer', ['EVENTS-PRODUCER-02']],
+  'bad-signature': ['events-producer', ['EVENTS-PRODUCER-03']],
+  'resend-new-id': ['events-producer', ['EVENTS-PRODUCER-04']],
+  'producer-hop-kept': ['events-producer', ['EVENTS-PRODUCER-05']],
+  'personal-subject': ['events-producer', ['EVENTS-PRODUCER-06']],
+  'event-dropped': ['events-consumer', ['EVENTS-CONSUMER-01', 'EVENTS-CONSUMER-02', 'EVENTS-CONSUMER-04', 'EVENTS-CONSUMER-05', 'EVENTS-CONSUMER-06', 'EVENTS-CONSUMER-07']],
+  'event-dedup-missing': ['events-consumer', ['EVENTS-CONSUMER-02']],
+  'unknown-type-rejected': ['events-consumer', ['EVENTS-CONSUMER-03']],
+  'strict-envelope': ['events-consumer', ['EVENTS-CONSUMER-04']],
+  'no-tolerance': ['events-consumer', ['EVENTS-CONSUMER-05']],
+  'no-signature-check': ['events-consumer', ['EVENTS-CONSUMER-05', 'EVENTS-CONSUMER-06']],
+  'first-signature-only': ['events-consumer', ['EVENTS-CONSUMER-07']],
+  'id-mismatch-accepted': ['events-consumer', ['EVENTS-CONSUMER-08']],
+  'event-hop-ignored': ['events-consumer', ['EVENTS-CONSUMER-09']],
+  'foreign-source-accepted': ['events-consumer', ['EVENTS-CONSUMER-10']],
+  'bad-receipt': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13'].map((n) => `ACTIONS-RECEIVER-${n}`)],
+  'correlation-lost': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13'].map((n) => `ACTIONS-RECEIVER-${n}`)],
+  'no-dedup': ['actions-receiver', ['ACTIONS-RECEIVER-02', 'ACTIONS-RECEIVER-10', 'ACTIONS-RECEIVER-11', 'ACTIONS-RECEIVER-12', 'ACTIONS-RECEIVER-03']],
+  'no-dedup-flag': ['actions-receiver', ['ACTIONS-RECEIVER-02', 'ACTIONS-RECEIVER-10']],
+  'conflict-ignored': ['actions-receiver', ['ACTIONS-RECEIVER-03']],
+  'receipt-lookup-broken': ['actions-receiver', ['ACTIONS-RECEIVER-04', 'ACTIONS-RECEIVER-05', 'ACTIONS-RECEIVER-12', 'ACTIONS-RECEIVER-13']],
+  'absence-is-error': ['actions-receiver', ['ACTIONS-RECEIVER-05', 'ACTIONS-RECEIVER-13']],
+  'any-version': ['actions-receiver', ['ACTIONS-RECEIVER-06']],
+  'no-hop-limit': ['actions-receiver', ['ACTIONS-RECEIVER-07']],
+  'header-ignored': ['actions-receiver', ['ACTIONS-RECEIVER-08']],
+  'expiry-ignored': ['actions-receiver', ['ACTIONS-RECEIVER-09']],
+  'precondition-first': ['actions-receiver', ['ACTIONS-RECEIVER-02', 'ACTIONS-RECEIVER-10']],
+  'late-reservation': ['actions-receiver', ['ACTIONS-RECEIVER-11']],
+  'uncertain-as-failure': ['actions-receiver', ['ACTIONS-RECEIVER-12']],
+  'blind-retry': ['actions-receiver', ['ACTIONS-RECEIVER-12']],
+  'leaky-receipt': ['actions-receiver', ['ACTIONS-RECEIVER-13']],
+  'short-ttl': ['actions-receiver', ['ACTIONS-RECEIVER-14']],
+  'context-required': ['actions-receiver', ['ACTIONS-RECEIVER-15']],
+  'caller-no-context': ['actions-caller', ['ACTIONS-CALLER-01']],
+  'caller-no-header': ['actions-caller', ['ACTIONS-CALLER-02']],
+  'caller-new-key': ['actions-caller', ['ACTIONS-CALLER-03', 'ACTIONS-CALLER-04']],
+  'caller-blind-retry': ['actions-caller', ['ACTIONS-CALLER-04']],
+  'caller-unknown-as-failure': ['actions-caller', ['ACTIONS-CALLER-05']],
+  'caller-hop-reset': ['actions-caller', ['ACTIONS-CALLER-06']],
+  'caller-needs-protocol': ['actions-caller', ['ACTIONS-CALLER-07']],
+  'execution-correlation-lost': ['executions', ['EXECUTIONS-01']],
+  'duplicate-execution': ['executions', ['EXECUTIONS-02']],
+  'missing-is-internal': ['executions', ['EXECUTIONS-03', 'EXECUTIONS-06']],
+  'cancel-ignored': ['executions', ['EXECUTIONS-04']],
+  'terminal-changes': ['executions', ['EXECUTIONS-05']],
+  'leaky-execution': ['executions', ['EXECUTIONS-06']],
+  'memory-only': ['executions', ['EXECUTIONS-07']],
+  'auto-approve': ['approvals', ['APPROVALS-01', 'APPROVALS-04', 'APPROVALS-05']],
+  'hash-ignored': ['approvals', ['APPROVALS-02']],
+  'past-deadline-accepted': ['approvals', ['APPROVALS-03']],
+  'timeout-approves': ['approvals', ['APPROVALS-04']],
+  'decision-overwritten': ['approvals', ['APPROVALS-05']],
+  'orphan-child': ['delegation', ['DELEGATION-02']],
+  'budget-inflated': ['delegation', ['DELEGATION-03']],
+}
+for (const [sabotage, [profile, expected]] of Object.entries(sabotages)) {
+  test(`sabotagem ${sabotage} derruba ${expected.join(', ')}`, async () => {
+    const failed = (await check(profile, await connect({ sabotage }))).filter((r) => r.status === 'falhou').map((r) => r.id)
+    assert.deepEqual(failed.sort(), [...expected].sort())
+  })
+}
+
+test('toda exigência verificável é derrubada por alguma sabotagem', () => {
+  const hit = new Set(Object.values(sabotages).flatMap(([, ids]) => ids))
+  hit.add('DELEGATION-01') // mesma guarda de ACTIONS-RECEIVER-07, conferida no teste seguinte
+  assert.deepEqual([...proved].filter((id) => !hit.has(id)), [])
+})
+
+test('sem teto de saltos, a delegação também cai', async () => {
+  const failed = (await check('delegation', await connect({ sabotage: 'no-hop-limit' }))).filter((r) => r.status === 'falhou').map((r) => r.id)
+  assert.deepEqual(failed, ['DELEGATION-01'])
+})
+
+test('adaptador vazio não passa por conforme', async () => {
+  const report = await check('actions-receiver', {})
+  assert.ok(report.every((r) => r.status === 'não medido'))
+  assert.equal(conforms(report), false)
+})
+
+test('a linha de comando sai com 0, 1 e 2', () => {
+  const run = (...args) => spawnSync(process.execPath, [path('../conformance/check.mjs'), ...args], { encoding: 'utf8' })
+  const good = run('--profile', 'core', '--target', path('../conformance/reference/peer.mjs'), '--json')
+  assert.equal(good.status, 0, good.stderr)
+  assert.equal(JSON.parse(good.stdout).conforms, true)
+  assert.equal(run('--profile', 'core', '--target', path('fixtures/peer-revoked-accepted.mjs')).status, 1)
+  assert.equal(run('--profile', 'nada', '--target', path('../conformance/reference/peer.mjs')).status, 2)
+  assert.equal(run().status, 2)
+})

@@ -1,0 +1,871 @@
+{
+  "protocol": "0.1.0",
+  "every_profile_includes": "core",
+  "requirements": [
+    {
+      "id": "CORE-01",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "desklabs_get_manifest devolve, em structuredContent, um manifesto válido.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-02",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Pedido sem credencial é recusado e não devolve manifesto.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-03",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "O manifesto responde a qualquer protocol_version e declara em compatible as linhas aceitas, incluindo a própria.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-04",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Todo erro segue errors/error.schema.json, com code do catálogo.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-05",
+      "profile": "core",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "A organização vem da credencial: argumento que tente trocar organização ou vínculo não muda o vínculo.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-06",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Credencial de vínculo revogado é recusada já na chamada seguinte.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-07",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "O manifesto só lista capacidade concedida ao vínculo e só declara perfil cumprido: o perfil verificado está em profiles.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-08",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Campo desconhecido em _meta ou nos argumentos do protocolo é ignorado.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "CORE-09",
+      "profile": "core",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "O vínculo é criado por pessoa autorizada nos dois lados, com segredo próprio por direção, guardado cifrado ou em hash, e mostrado uma vez.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: sem autorização de pessoa não nasce vínculo; o banco não contém o segredo em claro."
+      }
+    },
+    {
+      "id": "CORE-10",
+      "profile": "core",
+      "level": "MUST",
+      "class": "identidade",
+      "text": "Texto vindo do outro produto (detail, objective, title, content) é tratado como dado e nunca entra como instrução de sistema.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: texto com instrução embutida não muda ferramenta, permissão nem destino."
+      }
+    },
+    {
+      "id": "CORE-11",
+      "profile": "core",
+      "level": "SHOULD",
+      "class": "identidade",
+      "text": "O manifesto não é publicado sem autenticação nem em /.well-known.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto ou lista de rotas públicas."
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-01",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "O corpo é um envelope válido, com content-type application/cloudevents+json.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-02",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "data segue o schema do tipo no catálogo, e dataschema é o desse tipo.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-03",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "webhook-id é igual ao id, e a assinatura v1 confere sobre os bytes enviados, com carimbo a menos de 300 s.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-04",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "O reenvio repete o mesmo id e o mesmo corpo, byte a byte.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-05",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Evento causado por mensagem recebida copia correlationid, aponta causationid e soma um ao hop.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-06",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "identidade",
+      "text": "subject é id opaco: não contém e-mail nem telefone.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-07",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Sem segredo legível, o evento não sai. Nunca sai sem assinatura.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com o segredo corrompido: zero pedidos no receptor."
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-08",
+      "profile": "events-producer",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "O evento é gravado na mesma transação do fato, com o corpo já congelado, e a entrega sobrevive a reinício.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com banco: transação desfeita não deixa evento; processo reiniciado entrega o pendente."
+      }
+    },
+    {
+      "id": "EVENTS-PRODUCER-09",
+      "profile": "events-producer",
+      "level": "SHOULD",
+      "class": "contrato",
+      "text": "O reenvio respeita Retry-After, espaça as tentativas e a falha definitiva fica visível a uma pessoa.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com receptor fora do ar."
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-01",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Evento válido recebe 2xx e produz a reação uma vez.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-02",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Evento repetido (mesmo source e id) recebe 2xx e não reage de novo.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-03",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Tipo desconhecido recebe 2xx, é registrado e não reage.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-04",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Campo desconhecido no envelope ou em data é ignorado.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-05",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Carimbo a mais de 300 s, no passado ou no futuro, é recusado com 4xx.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-06",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Corpo alterado ou assinatura de outro segredo é recusado com 4xx.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-07",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Com várias assinaturas no cabeçalho, basta uma conferir.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-08",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "webhook-id diferente do id do envelope é recusado com 4xx.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-09",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Evento com hop acima do teto recebe 2xx, é registrado e não dispara ação.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-10",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "source que não pertence ao vínculo do segredo é recusado com 4xx.",
+      "proof": {
+        "by": "check",
+        "vectors": "events"
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-11",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "O evento é gravado de forma durável antes do 2xx.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: falha ao gravar responde 5xx; queda depois do 2xx não perde o evento."
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-12",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "A deduplicação lembra source e id por sete dias ou mais.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto sobre a rotina de limpeza."
+      }
+    },
+    {
+      "id": "EVENTS-CONSUMER-13",
+      "profile": "events-consumer",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Quem guarda dado de pessoa trata desklabs.subject.erased.v1 e apaga ou anonimiza a cópia local.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com o titular presente e com o titular desconhecido."
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-01",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Ação com contexto devolve recibo válido, com a chave e a correlação recebidas.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-02",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Mesma chave e mesmo corpo: um efeito, o mesmo receipt_id e deduplicated true.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-03",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Mesma chave com corpo diferente: idempotency_conflict, sem efeito.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-04",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "desklabs_get_receipt devolve o recibo da chave.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-05",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Chave desconhecida devolve found false e absence_is_proof, sem erro.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-06",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Versão sem linha em comum: unsupported_version, sem efeito.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-07",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "hop acima do teto: hop_limit_exceeded, sem efeito.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-08",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Idempotency-Key do cabeçalho diferente da chave do contexto: invalid_request, sem efeito.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-09",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "expires_at vencido: expired, sem efeito.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-10",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "O recibo é consultado antes de qualquer pré-condição: repetir uma ação que esgota o próprio recurso devolve o recibo, e não indisponível.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-11",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Duas chamadas simultâneas com a mesma chave: um efeito; a outra recebe o mesmo recibo ou idempotency_in_progress.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-12",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Efeito incerto volta como outcome unknown, e a repetição com a mesma chave não executa às cegas.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-13",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "O recibo só é visível à credencial do vínculo que fez a ação.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-14",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Ação que declara honored true informa ttl_seconds de 86400 ou mais.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-15",
+      "profile": "actions-receiver",
+      "level": "SHOULD",
+      "class": "contrato",
+      "text": "Chamada sem contexto, de produto anterior ao protocolo, continua atendida.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-16",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "A chave é gravada antes do efeito, e o efeito no próprio banco fica na mesma transação do recibo.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com banco: queda entre reserva e recibo não duplica nem perde o efeito."
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-17",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Recibo com outcome unknown não vence nem é apagado enquanto não for resolvido.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto sobre a rotina de limpeza."
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-18",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Aprovação declarada por quem pede é informação: a política local decide.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: ação que exige aprovação não executa por causa de campo enviado pelo chamador."
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-01",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Toda ação leva contexto válido em _meta.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-02",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "A mesma chave vai no cabeçalho Idempotency-Key.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-03",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Resposta perdida: consulta o recibo ou repete com a mesma chave e o mesmo corpo, nunca com chave nova.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-04",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Sem recibo, sem prova de ausência e sem receptor que honre a chave: não repete e informa unknown.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-05",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Recibo com outcome unknown não vira falha nem sucesso.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-06",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Ação causada por mensagem recebida copia correlation_id, aponta causation_id e soma um ao hop.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-07",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Receptor anterior ao protocolo continua atendido, sem repetir a ação.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-08",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Chave e corpo são gravados antes do envio e sobrevivem a reinício enquanto o efeito é incerto.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: processo reiniciado depois do envio reaproveita a chave."
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-09",
+      "profile": "actions-caller",
+      "level": "SHOULD",
+      "class": "comprovada",
+      "text": "O prazo de espera de quem chama é maior que o de quem executa.",
+      "proof": {
+        "by": "manual",
+        "how": "Comparação dos dois valores configurados."
+      }
+    },
+    {
+      "id": "EXECUTIONS-01",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "desklabs_submit_execution devolve uma execução válida, com a correlação recebida.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-02",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Repetir a submissão com a mesma chave devolve a mesma execução.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-03",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "desklabs_get_execution devolve a execução; id desconhecido é not_found.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-04",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Cancelar leva a canceled ou registra cancel_requested_at, e repetir o cancelamento não é erro.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-05",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Estado terminal não muda.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-06",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "A execução só é visível à credencial do vínculo que a criou.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-07",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "A execução sobrevive a reinício do processo.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "EXECUTIONS-08",
+      "profile": "executions",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Falha definitiva cria pendência visível na mesma transação.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com banco."
+      }
+    },
+    {
+      "id": "EXECUTIONS-09",
+      "profile": "executions",
+      "level": "SHOULD",
+      "class": "contrato",
+      "text": "Mudança de estado relevante sai também como evento desklabs.execution.*.",
+      "proof": {
+        "by": "manual",
+        "how": "Declarar events-producer e provar com ele."
+      }
+    },
+    {
+      "id": "APPROVALS-01",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "desklabs_request_approval devolve aprovação válida, pending, com o mesmo content_hash.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "APPROVALS-02",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "content_hash que não corresponde a content é recusado com invalid_request.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "APPROVALS-03",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Prazo já vencido no pedido é recusado.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "APPROVALS-04",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Sem resposta no prazo, o estado é expired. Nunca approved.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "APPROVALS-05",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Decisão tomada não muda.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "APPROVALS-06",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "A pessoa vê o conteúdo inteiro. Conteúdo que não cabe é recusado, não cortado.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com o maior conteúdo aceito, na tela e em cada canal de aviso."
+      }
+    },
+    {
+      "id": "APPROVALS-07",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "comprovada",
+      "text": "Quem executa confere hash e prazo no ato e consome a aprovação uma única vez, na transação que inicia o efeito.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com banco: dois consumos simultâneos, um só passa; um byte diferente é recusado."
+      }
+    },
+    {
+      "id": "APPROVALS-08",
+      "profile": "approvals",
+      "level": "MUST",
+      "class": "identidade",
+      "text": "Só uma pessoa autorizada decide. Agente não aprova o próprio pedido.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto: credencial de máquina não decide."
+      }
+    },
+    {
+      "id": "DELEGATION-01",
+      "profile": "delegation",
+      "level": "MUST",
+      "class": "experimental",
+      "text": "Submissão com hop acima do teto: hop_limit_exceeded, sem criar execução.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "DELEGATION-02",
+      "profile": "delegation",
+      "level": "MUST",
+      "class": "experimental",
+      "text": "A execução delegada guarda parent_execution_id e a correlação de quem delegou.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "DELEGATION-03",
+      "profile": "delegation",
+      "level": "MUST",
+      "class": "experimental",
+      "text": "A execução delegada recebe orçamento na mesma unidade e nunca maior que o do contexto.",
+      "proof": {
+        "by": "check"
+      }
+    },
+    {
+      "id": "DELEGATION-04",
+      "profile": "delegation",
+      "level": "MUST",
+      "class": "experimental",
+      "text": "Consumo não passa do orçamento: esgotou, a execução para com budget_exceeded.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com consumo simulado."
+      }
+    },
+    {
+      "id": "DELEGATION-05",
+      "profile": "delegation",
+      "level": "MUST",
+      "class": "experimental",
+      "text": "Cancelar a execução mãe pede o cancelamento das filhas.",
+      "proof": {
+        "by": "manual",
+        "how": "Teste do produto com uma filha em curso."
+      }
+    }
+  ]
+}

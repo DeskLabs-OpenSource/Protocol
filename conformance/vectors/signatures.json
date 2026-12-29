@@ -1,0 +1,160 @@
+{
+  "description": "Standard Webhooks v1. HMAC-SHA256 sobre id.timestamp.corpo, com tolerância de 300 s. Segredos só de teste. now é o relógio do receptor.",
+  "tolerance_seconds": 300,
+  "vectors": [
+    {
+      "name": "valid",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "accept",
+      "why": "assinatura e carimbo corretos"
+    },
+    {
+      "name": "edge-of-tolerance",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545900,
+      "expect": "accept",
+      "why": "exatamente 300 s ainda vale"
+    },
+    {
+      "name": "stale",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545901,
+      "expect": "reject",
+      "why": "carimbo vencido há mais de 300 s"
+    },
+    {
+      "name": "future",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545299,
+      "expect": "reject",
+      "why": "carimbo no futuro além de 300 s"
+    },
+    {
+      "name": "tampered-body",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"expired\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "corpo alterado depois de assinado"
+    },
+    {
+      "name": "reserialized-body",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\n \"specversion\": \"1.0\",\n \"id\": \"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\n \"source\": \"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\n \"type\": \"desklabs.link.revoked.v1\",\n \"time\": \"2026-12-29T11:59:58Z\",\n \"datacontenttype\": \"application/json\",\n \"dataschema\": \"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\n \"correlationid\": \"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\n \"hop\": 0,\n \"data\": {\n  \"link_id\": \"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\n  \"reason\": \"person\",\n  \"nota\": \"Atenção: acentuação faz parte dos bytes\"\n }\n}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "mesmo JSON com outros bytes: a assinatura cobre o corpo cru"
+    },
+    {
+      "name": "other-id",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "9f3d6c1a-2b4e-4f7a-8c9d-0e1f2a3b4c5d",
+      "timestamp": "1798545600",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "o id faz parte da base assinada"
+    },
+    {
+      "name": "other-timestamp",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545601",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "o carimbo faz parte da base assinada"
+    },
+    {
+      "name": "wrong-secret",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,+DPaikYRbJbwuxoszSJ51CsFSeZMWNBofUOn6esNj+c=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "assinado com outro segredo"
+    },
+    {
+      "name": "rotation",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,+DPaikYRbJbwuxoszSJ51CsFSeZMWNBofUOn6esNj+c= v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "accept",
+      "why": "rotação: basta uma das assinaturas"
+    },
+    {
+      "name": "rotation-none-valid",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v1,+DPaikYRbJbwuxoszSJ51CsFSeZMWNBofUOn6esNj+c= v1,AAAA",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "nenhuma das assinaturas confere"
+    },
+    {
+      "name": "unknown-scheme",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "v9,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "esquema desconhecido não é aceito"
+    },
+    {
+      "name": "missing-signature",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "1798545600",
+      "signature": "",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "sem assinatura"
+    },
+    {
+      "name": "bad-timestamp",
+      "secret": "whsec_ZGVza2xhYnMtdmV0b3ItZGUtdGVzdGUtMC4xLjAtb2s=",
+      "id": "0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77",
+      "timestamp": "ontem",
+      "signature": "v1,ZJqU0JEwNVnKuUgb8MVcywQHNMcv7R31XEY+HuFgpWA=",
+      "body": "{\"specversion\":\"1.0\",\"id\":\"0b0e7a52-6c1e-4a53-9f0e-2f6b8c1d4e77\",\"source\":\"urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"type\":\"desklabs.link.revoked.v1\",\"time\":\"2026-12-29T11:59:58Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"urn:desklabs:protocol:0.1:event.link.revoked.v1\",\"correlationid\":\"5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10\",\"hop\":0,\"data\":{\"link_id\":\"2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21\",\"reason\":\"person\",\"nota\":\"Atenção: acentuação faz parte dos bytes\"}}",
+      "now": 1798545600,
+      "expect": "reject",
+      "why": "carimbo que não é número"
+    }
+  ]
+}

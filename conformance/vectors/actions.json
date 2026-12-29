@@ -1,0 +1,327 @@
+{
+  "description": "Passos contra um receptor de ações. Cada vetor começa com chaves e argumentos novos. args first e second são dois corpos válidos e diferentes. effects é quantos efeitos o passo acrescentou no mundo.",
+  "vectors": [
+    {
+      "id": "first-call",
+      "requirement": "ACTIONS-RECEIVER-01",
+      "title": "primeira chamada",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate",
+      "requirement": "ACTIONS-RECEIVER-02",
+      "title": "duplicado",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "deduplicated": true,
+            "same_receipt_as": 0,
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-key-other-body",
+      "requirement": "ACTIONS-RECEIVER-03",
+      "title": "chave igual com corpo diferente",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "second",
+          "expect": {
+            "error": "idempotency_conflict",
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-found",
+      "requirement": "ACTIONS-RECEIVER-04",
+      "title": "recibo consultado",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "expect": {
+            "found": true,
+            "outcome": "applied",
+            "same_receipt_as": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-not-found",
+      "requirement": "ACTIONS-RECEIVER-05",
+      "title": "recibo não encontrado",
+      "steps": [
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "expect": {
+            "found": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-common-version",
+      "requirement": "ACTIONS-RECEIVER-06",
+      "title": "versão sem interseção",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "context": {
+            "protocol_version": "99.0.0"
+          },
+          "expect": {
+            "error": "unsupported_version",
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "hop-over-limit",
+      "requirement": "ACTIONS-RECEIVER-07",
+      "title": "salto acima do teto",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "context": {
+            "hop": "$max_hop+1"
+          },
+          "expect": {
+            "error": "hop_limit_exceeded",
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "header-differs",
+      "requirement": "ACTIONS-RECEIVER-08",
+      "title": "cabeçalho diferente do contexto",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "header_key": "k2",
+          "args": "first",
+          "expect": {
+            "error": "invalid_request",
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "expired",
+      "requirement": "ACTIONS-RECEIVER-09",
+      "title": "pedido vencido",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "context": {
+            "expires_at": "$past"
+          },
+          "expect": {
+            "error": "expired",
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-before-preconditions",
+      "requirement": "ACTIONS-RECEIVER-10",
+      "title": "recibo antes da pré-condição",
+      "needs": "action.exclusive",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "action",
+          "key": "k2",
+          "args": "first",
+          "expect": {
+            "refused": true,
+            "effects": 0
+          }
+        },
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "deduplicated": true,
+            "same_receipt_as": 0,
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "concurrent",
+      "requirement": "ACTIONS-RECEIVER-11",
+      "title": "duas chamadas simultâneas",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "parallel": 2,
+          "expect": {
+            "effects": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "uncertain",
+      "requirement": "ACTIONS-RECEIVER-12",
+      "title": "efeito incerto",
+      "needs": "uncertainAction",
+      "steps": [
+        {
+          "call": "uncertain_action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "call": "uncertain_action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "unknown",
+            "same_receipt_as": 0,
+            "effects": 0
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "expect": {
+            "found": true,
+            "outcome": "unknown",
+            "same_receipt_as": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-credential",
+      "requirement": "ACTIONS-RECEIVER-13",
+      "title": "recibo de outro vínculo",
+      "needs": "credentials.other",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "credential": "other",
+          "expect": {
+            "found": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy-caller",
+      "requirement": "ACTIONS-RECEIVER-15",
+      "title": "chamador sem contexto",
+      "steps": [
+        {
+          "call": "action",
+          "key": null,
+          "args": "first",
+          "expect": {
+            "refused": false,
+            "effects": 1
+          }
+        }
+      ]
+    }
+  ]
+}

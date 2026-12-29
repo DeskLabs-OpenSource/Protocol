@@ -1,0 +1,69 @@
+{
+  "description": "Negociação: compara só a linha. Em 0.y a linha é 0.y; a partir de 1.0 é o número maior.",
+  "vectors": [
+    {
+      "requested": "0.1.0",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": true
+    },
+    {
+      "requested": "0.1.7",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": true
+    },
+    {
+      "requested": "0.1",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": true
+    },
+    {
+      "requested": "0.2.0",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": false
+    },
+    {
+      "requested": "0.2.0",
+      "compatible": [
+        "0.1.0",
+        "0.2.0"
+      ],
+      "accepted": true
+    },
+    {
+      "requested": "1.4.0",
+      "compatible": [
+        "1.0.0"
+      ],
+      "accepted": true
+    },
+    {
+      "requested": "2.0.0",
+      "compatible": [
+        "1.9.0"
+      ],
+      "accepted": false
+    },
+    {
+      "requested": "0.10.0",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": false
+    },
+    {
+      "requested": "abc",
+      "compatible": [
+        "0.1.0"
+      ],
+      "accepted": false
+    }
+  ]
+}
