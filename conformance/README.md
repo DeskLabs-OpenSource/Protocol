@@ -53,6 +53,7 @@ aceitam `false`, que declara que o produto não tem o caso e vira `não se aplic
 | `credentials` | lista das credenciais além de `valid` que o adaptador sabe usar | `core`, receptor, execuções |
 | `action` | `{tool, args(), effects(), exclusive}`. `args()` devolve `{first, second}`, dois corpos válidos, diferentes e nunca usados. `effects()` conta os efeitos no mundo. `exclusive: true` se repetir o corpo com outra chave deve ser recusado, como em horário já ocupado; `false` se não há recurso que se esgote | receptor |
 | `uncertainAction` | `{tool, args(), effects()}` de uma ação cujo provedor não confirma | receptor |
+| `otherAction` | `{tool, args(), effects()}` de uma segunda ação, para provar que a chave não vale em duas. `false` se o produto só tem uma. Pode ser a mesma de `uncertainAction` | receptor |
 | `deliverEvent({headers, body})` | entrega os bytes na rota do produto e devolve `{status}` | consumidor |
 | `consumer` | `{secret, source, event(), reactions()}`. `event()` devolve `{type, dataschema, data, subject?}` de um fato a que o produto reage; `reactions()` conta as reações já processadas | consumidor |
 | `captureEvents({failures, cause})` | faz o produto emitir um evento para um receptor que responde 500 nas primeiras `failures` tentativas, e devolve `[{headers, body}]` de todas. `cause`: `{correlation_id, causation_id, hop}` da mensagem que o causou | produtor |

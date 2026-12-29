@@ -53,7 +53,7 @@ function session(target) {
       const problems = violations('error', error)
       if (!codes.has(error.code)) problems.push(`code fora do catálogo: ${error.code}`)
       if (problems.length) badErrors.push(`${name}: ${problems.join('; ')}`)
-    }
+    } else if (result?.isError && !receiptOf(result) && (context || name.startsWith('desklabs_'))) badErrors.push(`${name}: isError sem erro do protocolo`)
     return result
   }
   const hasCredential = (name) => { if (!target.credentials?.includes(name)) throw new NotMeasured(`o adaptador não oferece a credencial ${name}`) }
@@ -317,13 +317,21 @@ async function runActionVector(s, vector) {
   for (const [i, step] of vector.steps.entries()) {
     const where = `passo ${i + 1}`, e = step.expect
     if (step.call === 'get_receipt') {
-      const out = structured(await s.call('desklabs_get_receipt', { idempotency_key: keyOf(step.key) }, { credential: step.credential }), 'get-receipt.output')
+      const key = step.key_form === 'upper' ? keyOf(step.key).toUpperCase() : keyOf(step.key)
+      const result = await s.call('desklabs_get_receipt', { idempotency_key: key }, { credential: step.credential })
+      if (e.error) { expectCode(result, e.error); continue }
+      const out = structured(result, 'get-receipt.output')
+      if (e.kept_as !== undefined) {
+        const given = receipts[e.kept_as]
+        must(out.receipt?.receipt_id === given?.receipt_id && out.receipt?.outcome === given?.outcome, `${where}: ${given ? 'a recusa com recibo não ficou guardada' : 'há recibo que a recusa não devolveu'}`)
+        continue
+      }
       must(out.found === e.found, `${where}: found ${out.found}`)
       if (e.outcome) must(out.receipt.outcome === e.outcome, `${where}: outcome ${out.receipt.outcome}`)
       if (e.same_receipt_as !== undefined) must(out.receipt.receipt_id === receipts[e.same_receipt_as]?.receipt_id, `${where}: outro receipt_id`)
       continue
     }
-    const name = step.call === 'action' ? 'action' : 'uncertainAction'
+    const name = { action: 'action', uncertain_action: 'uncertainAction', other_action: 'otherAction' }[step.call]
     const action = need(s.target[name], name)
     args[name] ??= await action.args()
     const patch = { ...step.context }
@@ -347,6 +355,7 @@ async function runActionVector(s, vector) {
     receipts.push(receipt)
     if (receipt) clean(violations('receipt', receipt), `${where}: recibo`)
     if (e.error) expectCode(result, e.error)
+    if (e.no_receipt) must(!receipt, `${where}: a resposta não devia levar recibo`)
     if (e.refused !== undefined) must((refused(result) || receipt?.outcome === 'not_applied') === e.refused, `${where}: ${e.refused ? 'devia recusar' : `recusou com ${codeOf(result) ?? 'isError'}`}`)
     if (e.outcome) {
       must(receipt, `${where}: sem recibo`)

@@ -17,6 +17,9 @@ formatos diferentes: UUID em um, SHA-256 dos argumentos em parte do outro.
 executa ações. A resposta traz `absence_is_proof`, porque não achar só prova algo se a reserva é
 gravada antes do efeito. O recibo é consultado antes de qualquer pré-condição.
 
+O receptor compara os argumentos como chegaram. Conflito de chave volta sem recibo, e recusa com recibo é
+gravada antes da resposta.
+
 **Consequências.** Quem chama tem uma árvore de decisão única. O protocolo não transmite hash de corpo e por isso não
 precisa de JSON canônico.
 
@@ -25,5 +28,7 @@ precisa de JSON canônico.
 **Rever quando.** o MCP definir chave e consulta próprias.
 
 **Evidência.** No DeskcommCRM, a ferramenta que procura vaga e marca consultava a vaga antes do recibo, e a repetição
-podia responder indisponível pelo próprio compromisso (PR 7320). As funções de JSON canônico dos dois
+podia responder indisponível pelo próprio compromisso (PR 7320). No mesmo
+produto, a sala escolhida entrava no corpo comparado: a repetição escolhia outra sala e recebia conflito com um
+recibo `not_applied`, com o compromisso já gravado. As funções de JSON canônico dos dois
 produtos, executadas com a mesma entrada, deram textos diferentes.

@@ -1,5 +1,5 @@
 {
-  "description": "Passos contra um receptor de ações. Cada vetor começa com chaves e argumentos novos. args first e second são dois corpos válidos e diferentes. effects é quantos efeitos o passo acrescentou no mundo.",
+  "description": "Passos contra um receptor de ações. Cada vetor começa com chaves e argumentos novos. args first e second são dois corpos válidos e diferentes. effects é quantos efeitos o passo acrescentou no mundo. kept_as aponta um passo: se ele devolveu recibo, a consulta devolve o mesmo; se não, found é false. no_receipt: a resposta não leva recibo. key_form upper manda a chave em maiúsculas.",
   "vectors": [
     {
       "id": "first-call",
@@ -70,7 +70,46 @@
           "args": "second",
           "expect": {
             "error": "idempotency_conflict",
+            "no_receipt": true,
             "effects": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-key-other-action",
+      "requirement": "ACTIONS-RECEIVER-03",
+      "title": "chave igual em outra ação",
+      "needs": "otherAction",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "other_action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "error": "idempotency_conflict",
+            "no_receipt": true,
+            "effects": 0
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "expect": {
+            "found": true,
+            "outcome": "applied",
+            "same_receipt_as": 0
           }
         }
       ]
@@ -230,6 +269,38 @@
       ]
     },
     {
+      "id": "receipt-before-expiry",
+      "requirement": "ACTIONS-RECEIVER-10",
+      "title": "recibo antes do prazo do pedido",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "context": {
+            "expires_at": "$past"
+          },
+          "expect": {
+            "outcome": "applied",
+            "deduplicated": true,
+            "same_receipt_as": 0,
+            "effects": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "concurrent",
       "requirement": "ACTIONS-RECEIVER-11",
       "title": "duas chamadas simultâneas",
@@ -319,6 +390,67 @@
           "expect": {
             "refused": false,
             "effects": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "refusal-with-receipt-is-kept",
+      "requirement": "ACTIONS-RECEIVER-19",
+      "title": "recusa com recibo fica guardada",
+      "needs": "action.exclusive",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "action",
+          "key": "k2",
+          "args": "first",
+          "expect": {
+            "refused": true,
+            "effects": 0
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k2",
+          "expect": {
+            "kept_as": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-key-malformed",
+      "requirement": "ACTIONS-RECEIVER-20",
+      "title": "consulta com a chave em maiúsculas",
+      "steps": [
+        {
+          "call": "action",
+          "key": "k1",
+          "args": "first",
+          "expect": {
+            "outcome": "applied",
+            "state": "completed",
+            "deduplicated": false,
+            "effects": 1
+          }
+        },
+        {
+          "call": "get_receipt",
+          "key": "k1",
+          "key_form": "upper",
+          "expect": {
+            "error": "invalid_request"
           }
         }
       ]

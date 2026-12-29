@@ -36,6 +36,7 @@ const sabotages = {
   'open-door': ['core', ['CORE-02']],
   'manifest-needs-version': ['core', ['CORE-03']],
   'bad-error': ['executions', ['CORE-04']],
+  'bare-error': ['executions', ['CORE-04', 'EXECUTIONS-03', 'EXECUTIONS-06']],
   'org-from-args': ['core', ['CORE-05']],
   'revoked-accepted': ['core', ['CORE-06']],
   'outside-granted': ['core', ['CORE-07']],
@@ -57,12 +58,17 @@ const sabotages = {
   'id-mismatch-accepted': ['events-consumer', ['EVENTS-CONSUMER-08']],
   'event-hop-ignored': ['events-consumer', ['EVENTS-CONSUMER-09']],
   'foreign-source-accepted': ['events-consumer', ['EVENTS-CONSUMER-10']],
-  'bad-receipt': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13'].map((n) => `ACTIONS-RECEIVER-${n}`)],
-  'correlation-lost': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13'].map((n) => `ACTIONS-RECEIVER-${n}`)],
+  'bad-receipt': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13', '19', '20'].map((n) => `ACTIONS-RECEIVER-${n}`)],
+  'correlation-lost': ['actions-receiver', ['01', '02', '03', '04', '10', '12', '13', '19', '20'].map((n) => `ACTIONS-RECEIVER-${n}`)],
   'no-dedup': ['actions-receiver', ['ACTIONS-RECEIVER-02', 'ACTIONS-RECEIVER-10', 'ACTIONS-RECEIVER-11', 'ACTIONS-RECEIVER-12', 'ACTIONS-RECEIVER-03']],
   'no-dedup-flag': ['actions-receiver', ['ACTIONS-RECEIVER-02', 'ACTIONS-RECEIVER-10']],
   'conflict-ignored': ['actions-receiver', ['ACTIONS-RECEIVER-03']],
-  'receipt-lookup-broken': ['actions-receiver', ['ACTIONS-RECEIVER-04', 'ACTIONS-RECEIVER-05', 'ACTIONS-RECEIVER-12', 'ACTIONS-RECEIVER-13']],
+  'key-per-tool': ['actions-receiver', ['ACTIONS-RECEIVER-03']],
+  'conflict-with-receipt': ['actions-receiver', ['ACTIONS-RECEIVER-03']],
+  'expiry-first': ['actions-receiver', ['ACTIONS-RECEIVER-10']],
+  'refusal-not-kept': ['actions-receiver', ['ACTIONS-RECEIVER-19']],
+  'any-input': ['actions-receiver', ['ACTIONS-RECEIVER-20']],
+  'receipt-lookup-broken': ['actions-receiver', ['03', '04', '05', '12', '13', '19'].map((n) => `ACTIONS-RECEIVER-${n}`)],
   'absence-is-error': ['actions-receiver', ['ACTIONS-RECEIVER-05', 'ACTIONS-RECEIVER-13']],
   'any-version': ['actions-receiver', ['ACTIONS-RECEIVER-06']],
   'no-hop-limit': ['actions-receiver', ['ACTIONS-RECEIVER-07']],
@@ -132,7 +138,7 @@ test('quem só responde ao manifesto fica incompleto, e não conforme', async ()
 
 test('caso que o produto não tem é declarado com false, e não fica pendente', async () => {
   const peer = await connect()
-  const report = await check('actions-receiver', { ...peer, uncertainAction: false, action: { ...peer.action, exclusive: false } })
+  const report = await check('actions-receiver', { ...peer, uncertainAction: false, otherAction: false, action: { ...peer.action, exclusive: false } })
   assert.equal(verdict(report), 'conforme')
   assert.equal(report.find((r) => r.id === 'ACTIONS-RECEIVER-12').status, 'não se aplica')
   assert.equal(verdict(await check('events-consumer', { ...peer, deliverEvent: false })), 'incompleto') // só os casos opcionais aceitam false

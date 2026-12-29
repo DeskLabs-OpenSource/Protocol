@@ -15,8 +15,10 @@
 - Contexto e cabeçalho com chaves diferentes: `invalid_request`. Só o cabeçalho, sem contexto: vale o
   comportamento anterior do produto.
 - O erro vai em `error` do recibo quando há recibo. Fica em `_meta["desklabs.protocol/error"]` quando
-  não se pode formar um: contexto inválido, versão recusada, conflito de chave, ferramenta de
-  consulta. Quem chama lê os dois lugares.
+  não há um: contexto inválido, versão recusada, ferramenta de consulta, recusa que o receptor não guarda
+  e, sempre, `idempotency_conflict`. Quem chama lê os dois lugares.
+- Ferramenta `desklabs_*` e ação com contexto nunca devolvem `isError: true` sem o erro do protocolo num
+  dos dois lugares.
 - Credencial recusada pode ser HTTP 401 ou 403 do transporte, sem corpo do protocolo.
 - `outcome: "unknown"` não usa `isError: true`: um cliente genérico leria como convite a repetir.
 - `content` leva também um texto curto, para cliente que não lê `structuredContent`.

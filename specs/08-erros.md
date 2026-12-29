@@ -15,7 +15,8 @@ O valor na mensagem vale mais que o padrão do catálogo: o receptor sabe mais.
 Pontos que confundem:
 
 - `idempotency_conflict` diz respeito a **este** pedido, que não teve efeito. O anterior, com a mesma
-  chave, pode ter tido.
+  chave, pode ter tido. Volta sempre sem recibo ([`02-acoes.md`](02-acoes.md)): para saber do anterior,
+  consulte a chave.
 - `idempotency_in_progress` é `unknown`: há um efeito a caminho.
 - `peer_unavailable` só vale quando nada saiu. Saiu e não voltou, é `outcome_unknown`.
 - `internal` é `unknown` por padrão. Só diga `not_applied` se a transação foi desfeita com certeza.

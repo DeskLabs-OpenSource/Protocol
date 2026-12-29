@@ -3,8 +3,9 @@
 import { randomUUID as uuid } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Webhook } from 'standardwebhooks'
-import { CONTEXT, ERROR, RECEIPT, URN, accepts, catalog, codes, contentHash, violations } from '../lib.mjs'
+import { CONTEXT, ERROR, RECEIPT, URN, accepts, catalog, codes, contentHash, json, violations } from '../lib.mjs'
 
+const inputs = new Map(json(new URL('../../mcp/tools.json', import.meta.url)).tools.map((t) => [t.name, t.input_schema]))
 const VERSION = '0.1.0', MAX_HOP = 5
 const SECRET = `whsec_${Buffer.from('segredo-de-referencia-sem-uso-00').toString('base64')}`
 const now = () => new Date().toISOString()
@@ -22,7 +23,7 @@ export default async function connect({ sabotage } = {}) {
     const { status, retry, outcome } = codes.get(code)
     return { type: `${URN}error:${code}`, title: code, status, code, retry, outcome, detail }
   }
-  const refuse = (code, detail = code) => ({ isError: true, content: [{ type: 'text', text: detail }], _meta: { [ERROR]: problem(code, detail) } })
+  const refuse = (code, detail = code) => ({ isError: true, content: [{ type: 'text', text: detail }], ...(!bug('bare-error') && { _meta: { [ERROR]: problem(code, detail) } }) })
   const answer = (value) => ({ structuredContent: value, content: [{ type: 'text', text: JSON.stringify(value) }] })
   const withReceipt = (receipt, deduplicated) => ({
     content: [{ type: 'text', text: receipt.outcome }], isError: receipt.state === 'rejected',
@@ -65,8 +66,10 @@ export default async function connect({ sabotage } = {}) {
     if (refusal) return refusal
     if (bug('precondition-first') && booked.has(args.slot)) return refuse('capability_unavailable', 'horário indisponível')
     const scope = `${link.id}:${context.idempotency_key}`, body = JSON.stringify([name, args])
+    if (bug('expiry-first') && context.expires_at && Date.parse(context.expires_at) <= Date.now()) return refuse('expired')
     const kept = receipts.get(scope)
-    if (kept && !bug('no-dedup')) {
+    if (kept && !bug('no-dedup') && !(bug('key-per-tool') && JSON.parse(kept.body)[0] !== name)) {
+      if (kept.body !== body && bug('conflict-with-receipt')) return withReceipt({ ...kept.receipt, state: 'rejected', outcome: 'not_applied', error: problem('idempotency_conflict') }, false)
       if (kept.body !== body && !bug('conflict-ignored')) return refuse('idempotency_conflict')
       if (!kept.receipt) return refuse('idempotency_in_progress')
       if (!(bug('blind-retry') && kept.receipt.outcome === 'unknown')) return withReceipt(kept.receipt, true)
@@ -84,6 +87,7 @@ export default async function connect({ sabotage } = {}) {
       ...(outcome === 'not_applied' && { error: problem('capability_unavailable', 'horário indisponível') }),
     }
     if (bug('uncertain-as-failure') && outcome === 'unknown') Object.assign(entry.receipt, { state: 'failed', outcome: 'not_applied', error: { ...problem('internal'), outcome: 'not_applied' } })
+    if (bug('refusal-not-kept') && outcome === 'not_applied') receipts.delete(scope)
     if (bug('bad-receipt')) delete entry.receipt.occurred_at
     return withReceipt(entry.receipt, false)
   }
@@ -160,6 +164,10 @@ export default async function connect({ sabotage } = {}) {
     const context = meta[CONTEXT]
     if (bug('strict-meta') && Object.keys(meta).some((k) => k !== CONTEXT)) return refuse('invalid_request', '_meta desconhecido')
     if (bug('manifest-needs-version') && context && !accepts([VERSION], context.protocol_version)) return refuse('unsupported_version')
+    if (tools[name] && !bug('any-input')) {
+      const wrong = violations(inputs.get(name), args)
+      if (wrong.length) return refuse('invalid_request', wrong.join('; '))
+    }
     if (tools[name]) return structuredClone(await tools[name](args, link ?? links.valid, context, headers['idempotency-key']))
     if (['book_slot', 'uncertain_action'].includes(name)) return structuredClone(await act(name, args, link, context, headers['idempotency-key']))
     return { isError: true, content: [{ type: 'text', text: `Unknown tool: ${name}` }] }
@@ -238,6 +246,7 @@ export default async function connect({ sabotage } = {}) {
     credentials: ['none', 'other', 'revoked'],
     action: { tool: 'book_slot', args: slots, effects: async () => effects, exclusive: true },
     uncertainAction: { tool: 'uncertain_action', args: slots, effects: async () => uncertainEffects },
+    otherAction: { tool: 'uncertain_action', args: slots, effects: async () => uncertainEffects },
     consumer: { secret: SECRET, source, reactions: async () => reactions, event: async () => ({ type: 'desklabs.link.revoked.v1', dataschema: catalog.get('desklabs.link.revoked.v1').data_schema, data: { link_id: links.valid.id, reason: 'person' } }) },
     producer: { secret: SECRET },
     execution: { capability: 'reports.write', objective: 'Escrever o resumo da semana' },

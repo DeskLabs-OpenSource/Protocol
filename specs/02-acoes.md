@@ -31,6 +31,17 @@ Conferir a agenda primeiro responde "indisponível" a quem já marcou. (comprova
 O escopo da chave é o vínculo: a mesma chave em outra ação é conflito, já que a consulta recebe só a
 chave. (contrato)
 
+"Mesmo corpo" compara a ação e os argumentos **como chegaram**. O que o receptor escolhe depois (sala,
+profissional, revisão do serviço) fica fora da comparação, senão a repetição escolhe outro recurso e vira
+conflito com ela mesma. (comprovada) O contexto também fica fora: repetir depois de `expires_at` devolve o
+recibo guardado.
+
+`idempotency_conflict` **nunca leva recibo**. O recibo daquela chave é o da operação anterior, e um segundo,
+com `not_applied`, a contradiria. Vai só o erro, em `_meta["desklabs.protocol/error"]`. (contrato)
+
+Consulta com chave fora da forma é `invalid_request`, nunca `found: false`: a ausência seria prova de uma
+chave que ninguém usou. (contrato)
+
 ## O recibo
 
 `state` é o trabalho; `outcome` é o efeito.
@@ -90,9 +101,18 @@ confia na ausência depois de `ttl_seconds` contados do primeiro envio.
 | `same_key` | repete a mesma operação, com espera crescente; se `outcome` é `unknown`, consulta antes |
 | `after_fix` | corrige a causa antes de pedir de novo |
 
-Recusa que volta com recibo encerrou a operação: o recibo fica guardado, e tentar de novo pede chave
-nova. Recusa sem recibo não gastou a chave: corrigida a credencial ou a política, com o mesmo corpo, a
-chave continua a mesma. (contrato)
+Toda recusa é de um destes dois tipos, e o receptor escolhe qual antes de responder. (contrato)
+
+| Recusa | O receptor | A mesma chave depois |
+|---|---|---|
+| com recibo `rejected` | grava o recibo **antes** de responder, com o prazo dos demais | devolve a mesma recusa, mesmo que a condição tenha mudado. Tentar de novo pede chave nova |
+| sem recibo, só o erro | não grava nada; a chave não foi gasta | pode executar, com o mesmo corpo, corrigida a causa |
+
+Receptor que não guarda recusa usa sempre a segunda forma. Recibo `rejected` que não foi gravado é
+promessa falsa: quem pediu encerra o caso, e uma cópia atrasada do pedido ainda executa.
+
+A recusa sem recibo fala só da tentativa que a recebeu. Se uma tentativa anterior da mesma operação ficou
+sem resposta, a operação continua `unknown`.
 
 ## Aprovação do lado de quem executa
 

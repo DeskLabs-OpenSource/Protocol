@@ -37,7 +37,7 @@
       "profile": "core",
       "level": "MUST",
       "class": "contrato",
-      "text": "Todo erro segue errors/error.schema.json, com code do catálogo.",
+      "text": "Todo erro segue errors/error.schema.json, com code do catálogo. Ferramenta desklabs_* e ação com contexto nunca devolvem isError sem o erro do protocolo.",
       "proof": {
         "by": "check"
       }
@@ -378,7 +378,7 @@
       "profile": "actions-receiver",
       "level": "MUST",
       "class": "contrato",
-      "text": "Mesma chave com corpo diferente: idempotency_conflict, sem efeito.",
+      "text": "Mesma chave com corpo diferente ou em outra ação: idempotency_conflict, sem efeito e sem recibo.",
       "proof": {
         "by": "check",
         "vectors": "actions"
@@ -455,7 +455,7 @@
       "profile": "actions-receiver",
       "level": "MUST",
       "class": "comprovada",
-      "text": "O recibo é consultado antes de qualquer pré-condição: repetir uma ação que esgota o próprio recurso devolve o recibo, e não indisponível.",
+      "text": "O recibo é consultado antes de qualquer pré-condição, inclusive expires_at: repetir uma ação que esgota o próprio recurso, ou depois do prazo, devolve o recibo, e não indisponível nem expired.",
       "proof": {
         "by": "check",
         "vectors": "actions"
@@ -546,6 +546,28 @@
       "proof": {
         "by": "manual",
         "how": "Teste do produto: ação que exige aprovação não executa por causa de campo enviado pelo chamador."
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-19",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Recusa que volta com recibo é terminal e fica guardada: a consulta devolve o mesmo recibo. Recusa que não fica guardada volta sem recibo.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
+      }
+    },
+    {
+      "id": "ACTIONS-RECEIVER-20",
+      "profile": "actions-receiver",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Consulta de recibo com chave fora da forma (UUID em minúsculas) é invalid_request, nunca found false.",
+      "proof": {
+        "by": "check",
+        "vectors": "actions"
       }
     },
     {
