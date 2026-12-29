@@ -48,33 +48,7 @@
       "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
     },
     "approval": {
-      "type": "object",
-      "required": [
-        "required"
-      ],
-      "properties": {
-        "required": {
-          "type": "boolean"
-        },
-        "state": {
-          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/approval_state"
-        },
-        "approval_id": {
-          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
-        }
-      },
-      "if": {
-        "properties": {
-          "required": {
-            "const": true
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "state"
-        ]
-      }
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/approval_status"
     },
     "error": {
       "$ref": "urn:desklabs:protocol:0.1:error"

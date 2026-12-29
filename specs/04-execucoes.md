@@ -18,6 +18,19 @@ sair de `unknown`. (contrato)
   mesma chave devolve a mesma execução.
 - `input_required` quer dizer que **quem pediu** precisa responder. Espera por alguém da casa de quem
   executa é `working`, com `approval` se for o caso.
+- **O estado interno é traduzido ao sair.** Biblioteca, fila ou motor de fluxo podem usar os mesmos nomes
+  com outro sentido, e quem lê de fora só tem o desta spec. O caso comum é a aprovação interna guardada
+  como `input_required`: exposta assim, o par conclui que é ele quem deve responder, e os dois esperam para
+  sempre. (contrato)
+
+  | Por dentro, a execução espera | Por fora |
+  |---|---|
+  | resposta de quem pediu | `input_required`, com `input_request` |
+  | aprovação ou resposta de alguém da casa | `working`, com `approval` |
+  | horário, vaga na fila, nova tentativa, outro sistema | `working` |
+
+  A tradução vale para `desklabs_get_execution`, para o recibo e para o evento: espera interna não emite
+  `desklabs.execution.input_required.v1`.
 - A resposta a `input_required` ainda não tem ferramenta própria: cancele e submeta outra, ou use uma
   ferramenta do produto. (experimental)
 - Entrada estruturada pede uma ferramenta própria do produto, com schema próprio, que devolva

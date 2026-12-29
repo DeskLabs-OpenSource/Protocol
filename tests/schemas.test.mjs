@@ -81,6 +81,14 @@ test('todo schema tem exemplo válido e, fora os eventos, um inválido', () => {
   }
 })
 
+test('capacidade de agenda nos exemplos usa nome do catálogo', () => {
+  const spec = readFileSync(new URL('specs/06-vinculo.md', root), 'utf8')
+  const listed = [...spec.matchAll(/^\| `([a-z_]+\.[a-z_]+)` \|/gm)].map((m) => m[1])
+  assert.deepEqual(listed, ['appointments.book', 'appointments.check_and_book', 'appointments.reschedule'])
+  const used = valid.filter((x) => x.schema === `${URN}manifest`).flatMap((x) => x.value.capabilities).filter((c) => c.kind === 'action').map((c) => c.name)
+  assert.deepEqual([...new Set(used)].sort(), listed)
+})
+
 test('o hash de conteúdo dos exemplos confere', () => {
   const { value } = valid.find((x) => x.file === 'request-approval.input.json')
   assert.equal(value.content_hash, contentHash(value.content))

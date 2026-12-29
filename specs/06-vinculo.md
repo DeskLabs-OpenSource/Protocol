@@ -36,12 +36,30 @@ manual.
 
 `actor` serve à auditoria e pode restringir, nunca ampliar.
 
+## Nomes de capacidade
+
+O nome é o que os dois lados comparam em `granted` e no manifesto. A ferramenta MCP vai em `tool`, e cada
+produto usa a sua. (contrato)
+
+| `name` | Ação |
+|---|---|
+| `appointments.book` | marca num horário informado |
+| `appointments.check_and_book` | confere a disponibilidade e marca na mesma chamada |
+| `appointments.reschedule` | muda o horário de um compromisso existente |
+
+Nome fora da tabela é válido: a lista só evita dois nomes para a mesma ação. Entra aqui a ação que um
+segundo produto passa a pedir. Quem chama escolhe pelo `name` e lê a ferramenta em `tool`, sem deduzir um
+do outro.
+
 ## Manifesto
 
 `desklabs_get_manifest` devolve o que **esta credencial** alcança: versões, perfis, capacidades e
 limites. É a única chamada que atende qualquer `protocol_version`, porque é nela que se descobre a
 versão em comum. Não fica em `/.well-known` nem sem autenticação: revelaria versão e capacidades de
 cada instalação a quem varrer a rede, e nome novo ali exige registro (RFC 8615).
+
+`profiles` pode ser vazio: o produto fala as mensagens e ainda não provou um perfil inteiro. É melhor que
+declarar o que não cumpre. As capacidades valem do mesmo jeito, cada uma com o que diz de `idempotency`.
 
 ## Rede
 

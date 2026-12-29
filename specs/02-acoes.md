@@ -124,3 +124,20 @@ Se a casa exige aprovação, o recibo volta `submitted`, `not_applied` e
 `approval: {required: true, state: "pending", approval_id}`. O receptor executa quando a pessoa
 aprovar, e quem pediu acompanha pelo recibo. `input_required` fica para quando a pergunta é a quem
 pediu.
+
+**Efeito feito, confirmação pendente.** É outro caso: a casa grava a reserva na hora e confirma depois,
+como o horário que já saiu da agenda e a equipe ainda vai aceitar. (contrato)
+
+| Quando a pessoa decide | `state` | `outcome` | `approval.state` |
+|---|---|---|---|
+| antes do efeito | `submitted` | `not_applied` | `pending` |
+| depois do efeito, que já existe | `completed` | `applied` | `pending` |
+
+- No segundo caso, quem pediu diz "reservado, falta a confirmação", nunca "confirmado". Por isso lê
+  `approval` sempre, mesmo com `requires_approval: false` no manifesto: aquele campo fala só da decisão
+  anterior ao efeito.
+- A decisão muda `approval.state` no recibo guardado. `state` e `outcome` ficam: o pedido causou a
+  reserva, mesmo que a casa a desfaça. `denied`, `expired` e `canceled` querem dizer que a reserva não
+  vale mais.
+- O estado atual do compromisso se lê por consulta ou evento do domínio. O recibo conta o que o pedido
+  causou.

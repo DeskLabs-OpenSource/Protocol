@@ -1,0 +1,27 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:execution",
+  "description": "Espera alguém da casa de quem executa: working com approval, e não input_required",
+  "value": {
+    "execution_id": "d9e8f7a6-b5c4-4d3e-8f1a-2b3c4d5e6f70",
+    "capability": "media.edit",
+    "state": "working",
+    "outcome": "not_applied",
+    "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+    "parent_execution_id": "19f0a2b3-c4d5-4e6f-8a7b-9c0d1e2f3a4b",
+    "created_at": "2026-12-29T14:00:00Z",
+    "updated_at": "2026-12-29T14:05:00Z",
+    "budget": {
+      "unit": "usd_cents",
+      "limit": 300
+    },
+    "used": {
+      "unit": "usd_cents",
+      "amount": 40
+    },
+    "approval": {
+      "required": true,
+      "state": "pending",
+      "approval_id": "a4d1c8b0-7f3e-4b29-9d65-0c1b2a394857"
+    }
+  }
+}

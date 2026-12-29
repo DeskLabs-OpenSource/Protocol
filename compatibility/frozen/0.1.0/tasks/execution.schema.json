@@ -55,6 +55,9 @@
         }
       }
     },
+    "approval": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/approval_status"
+    },
     "resource": {
       "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
     },

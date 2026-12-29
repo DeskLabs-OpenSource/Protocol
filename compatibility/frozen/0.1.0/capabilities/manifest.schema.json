@@ -38,7 +38,7 @@
             "type": "string",
             "pattern": "^[a-z][a-z-]*$"
           },
-          "description": "Perfis cumpridos. Nome desconhecido é ignorado."
+          "description": "Perfis cumpridos. Vazio quando nenhum foi provado ainda; as capacidades valem do mesmo jeito. Nome desconhecido é ignorado."
         }
       }
     },

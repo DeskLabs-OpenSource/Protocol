@@ -78,7 +78,8 @@
       }
     },
     "requires_approval": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "true quando a casa decide antes do efeito. Confirmação posterior de um efeito já feito aparece em approval do recibo, mesmo com false."
     },
     "cost": {
       "type": "object",

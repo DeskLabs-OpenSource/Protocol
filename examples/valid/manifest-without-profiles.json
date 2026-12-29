@@ -1,0 +1,69 @@
+{
+  "schema": "urn:desklabs:protocol:0.1:manifest",
+  "description": "Produto que atende ações e ainda não provou nenhum perfil",
+  "value": {
+    "protocol": {
+      "version": "0.1.0",
+      "compatible": [
+        "0.1.0"
+      ],
+      "profiles": []
+    },
+    "product": {
+      "name": "deskcomm",
+      "version": "1.0.0"
+    },
+    "installation_id": "3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506",
+    "link": {
+      "id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+      "granted": [
+        "appointments.book",
+        "appointments.check_and_book",
+        "appointments.reschedule"
+      ],
+      "expires_at": "2027-06-30T00:00:00Z"
+    },
+    "capabilities": [
+      {
+        "name": "appointments.book",
+        "kind": "action",
+        "version": "1",
+        "tool": "crm_book_appointment",
+        "effect": "reversible",
+        "idempotency": {
+          "honored": true,
+          "ttl_seconds": 86400
+        },
+        "requires_approval": false
+      },
+      {
+        "name": "appointments.check_and_book",
+        "kind": "action",
+        "version": "1",
+        "tool": "crm_find_and_book_appointment",
+        "effect": "reversible",
+        "idempotency": {
+          "honored": true,
+          "ttl_seconds": 86400
+        },
+        "requires_approval": false
+      },
+      {
+        "name": "appointments.reschedule",
+        "kind": "action",
+        "version": "1",
+        "tool": "crm_reschedule_appointment",
+        "effect": "reversible",
+        "idempotency": {
+          "honored": true,
+          "ttl_seconds": 86400
+        },
+        "requires_approval": false
+      }
+    ],
+    "limits": {
+      "max_hop": 5,
+      "event_dedup_seconds": 604800
+    }
+  }
+}

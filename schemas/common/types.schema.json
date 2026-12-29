@@ -127,6 +127,37 @@
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$",
       "description": "SHA-256 dos bytes UTF-8 do conteúdo mostrado."
+    },
+    "approval_status": {
+      "type": "object",
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "true quando uma pessoa da casa de quem executa precisa decidir."
+        },
+        "state": {
+          "$ref": "#/$defs/approval_state"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/uuid"
+        }
+      },
+      "if": {
+        "properties": {
+          "required": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state"
+        ]
+      },
+      "description": "Decisão da casa de quem executa. Com outcome not_applied, o efeito espera a decisão; com applied, o efeito existe e a casa ainda pode desfazê-lo."
     }
   }
 }

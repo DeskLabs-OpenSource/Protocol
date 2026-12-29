@@ -17,7 +17,10 @@ pediria outra linha de versão.
 
 - as quatro entradas de consulta (`get-receipt`, `get-execution`, `cancel-execution`, `get-approval`) e o
   `expires_at` de `request-approval` usam os tipos comuns `uuid` e `timestamp`, em vez de só `format`;
-- `timestamp` tem `pattern` completo, e não só o `Z` final.
+- `timestamp` tem `pattern` completo, e não só o `Z` final;
+- `approval` do recibo virou o tipo comum `approval_status`, sem mudar a forma, e `execution` ganhou o mesmo
+  campo, que a spec 04 já citava e o schema não tinha;
+- só texto: as descrições de `requires_approval`, `profiles` e `approval`.
 
 A partir da publicação, vale a regra do `AGENTS.md`: cópia congelada não se edita.
 

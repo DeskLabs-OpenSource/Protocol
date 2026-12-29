@@ -28,7 +28,7 @@ O centro do perfil é uma distinção: **o trabalho pode ter falhado e o efeito 
 
 ## Perfis
 
-O produto declara no manifesto só os perfis que cumpre. Todos incluem `core`.
+O produto declara no manifesto só os perfis que cumpre; a lista pode ser vazia. Todos incluem `core`.
 
 | Perfil | Para quem | Exigências | Conferidas pelo verificador |
 |---|---|---|---|
