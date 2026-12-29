@@ -67,6 +67,9 @@ Tempo esgotado depois do envio, conexão cortada, HTTP 5xx e resposta fora da fo
 significado: `unknown`. DNS que não resolve, conexão recusada e recusa local antes do envio são
 `not_applied`, porque nada saiu. (comprovada)
 
+Isso classifica a **tentativa**. A operação só é `not_applied` se nenhuma tentativa dela ficou sem
+resposta: conexão recusada na repetição não desfaz a dúvida da primeira. (contrato)
+
 ```text
 resposta chegou com recibo?
 ├─ sim: outcome applied ou not_applied ........ fim
@@ -74,7 +77,7 @@ resposta chegou com recibo?
 └─ não: o efeito é unknown
    ├─ o receptor tem desklabs_get_receipt? consultar pela chave
    │  ├─ found: true .......................... usar o recibo
-   │  ├─ found: false, absence_is_proof: true . nada começou até agora; repetir com a mesma chave
+   │  ├─ found: false, absence_is_proof: true . nada começou até agora, e isso não encerra: repetir com a mesma chave
    │  │                                         e o mesmo corpo, ou desistir (ver abaixo)
    │  └─ found: false, absence_is_proof: false  seguir
    ├─ a capacidade declara honored: true, dentro de ttl_seconds?
@@ -87,7 +90,8 @@ Nunca: repetir com chave nova, repetir em receptor que não honra a chave, dizer
 
 **Desistir com segurança.** `absence_is_proof` descreve o instante da consulta. Um pedido atrasado na
 rede ainda pode chegar depois dela. Para concluir `not_applied` em definitivo, quem pede espera passar
-o `expires_at` que mandou e consulta de novo. (contrato)
+o `expires_at` que mandou e consulta de novo. Quem não mandou `expires_at` não tem como desistir: repete
+com a mesma chave ou fica em `unknown`. (contrato; ACTIONS-CALLER-10)
 
 **Quando declarar `absence_is_proof: true`.** Só se a reserva é gravada antes de qualquer efeito e
 nenhum recibo pode ter sido apagado por prazo ou limpeza. Na dúvida, `false`. Quem pede também não

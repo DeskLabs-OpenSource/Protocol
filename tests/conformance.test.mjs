@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
 import test from 'node:test'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { check, conforms, pending, proved, requirements, verdict } from '../conformance/check.mjs'
+import { CONTEXT } from '../conformance/lib.mjs'
 import connect from '../conformance/reference/peer.mjs'
 
 const profiles = [...new Set(requirements.map((r) => r.profile))]
@@ -83,9 +86,11 @@ const sabotages = {
   'context-required': ['actions-receiver', ['ACTIONS-RECEIVER-15']],
   'caller-no-context': ['actions-caller', ['ACTIONS-CALLER-01']],
   'caller-no-header': ['actions-caller', ['ACTIONS-CALLER-02']],
-  'caller-new-key': ['actions-caller', ['ACTIONS-CALLER-03', 'ACTIONS-CALLER-04']],
+  'caller-new-key': ['actions-caller', ['ACTIONS-CALLER-03', 'ACTIONS-CALLER-04', 'ACTIONS-CALLER-10']],
   'caller-blind-retry': ['actions-caller', ['ACTIONS-CALLER-04']],
   'caller-unknown-as-failure': ['actions-caller', ['ACTIONS-CALLER-05']],
+  'caller-trusts-absence': ['actions-caller', ['ACTIONS-CALLER-10']],
+  'caller-refusal-ends': ['actions-caller', ['ACTIONS-CALLER-10']],
   'caller-hop-reset': ['actions-caller', ['ACTIONS-CALLER-06']],
   'caller-needs-protocol': ['actions-caller', ['ACTIONS-CALLER-07']],
   'execution-correlation-lost': ['executions', ['EXECUTIONS-01']],
@@ -134,6 +139,20 @@ test('quem só responde ao manifesto fica incompleto, e não conforme', async ()
     assert.equal(conforms(report), false, profile)
     assert.ok(pending(report, 'check').length > 0 || verdict(report) === 'não conforme', profile)
   }
+})
+
+test('desistir vale depois de vencer o expires_at enviado e consultar de novo', async () => {
+  const caller = (wait) => async (peer) => {
+    const expires = Date.now() + 40, idempotency_key = randomUUID()
+    const context = { idempotency_key, expires_at: new Date(expires).toISOString() }
+    try { await peer.callTool('test_action', {}, { meta: { [CONTEXT]: context } }) } catch { /* resposta perdida */ }
+    if (wait) await sleep(expires - Date.now() + 5)
+    const { structuredContent } = await peer.callTool('desklabs_get_receipt', { idempotency_key })
+    return { outcome: structuredContent.absence_is_proof ? 'not_applied' : 'unknown' }
+  }
+  const status = async (wait) => (await check('actions-caller', { runAction: caller(wait) })).find((r) => r.id === 'ACTIONS-CALLER-10').status
+  assert.equal(await status(true), 'passou')
+  assert.equal(await status(false), 'falhou')
 })
 
 test('caso que o produto não tem é declarado com false, e não fica pendente', async () => {

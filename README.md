@@ -36,7 +36,7 @@ O produto declara no manifesto só os perfis que cumpre. Todos incluem `core`.
 | `events-producer` | emite eventos | 9 | 6 |
 | `events-consumer` | recebe eventos | 13 | 10 |
 | `actions-receiver` | executa ações pedidas por outro | 20 | 17 |
-| `actions-caller` | pede ações | 9 | 7 |
+| `actions-caller` | pede ações | 10 | 8 |
 | `executions` | aceita trabalho longo | 9 | 7 |
 | `approvals` | mostra pedidos a uma pessoa | 8 | 5 |
 | `delegation` | recebe trabalho delegado, com orçamento (experimental) | 5 | 3 |

@@ -605,7 +605,7 @@
       "profile": "actions-caller",
       "level": "MUST",
       "class": "comprovada",
-      "text": "Sem recibo, sem prova de ausência e sem receptor que honre a chave: não repete e informa unknown.",
+      "text": "Sem recibo, sem ausência definitiva (ACTIONS-CALLER-10) e sem receptor que honre a chave: não repete e informa unknown.",
       "proof": {
         "by": "check"
       }
@@ -660,6 +660,16 @@
       "proof": {
         "by": "manual",
         "how": "Comparação dos dois valores configurados."
+      }
+    },
+    {
+      "id": "ACTIONS-CALLER-10",
+      "profile": "actions-caller",
+      "level": "MUST",
+      "class": "contrato",
+      "text": "Depois de uma resposta perdida, absence_is_proof true só vira not_applied definitivo com o expires_at enviado já vencido e nova consulta feita depois dele. Antes disso, repete com a mesma chave ou informa unknown. Recusa sem recibo na repetição também não encerra a dúvida.",
+      "proof": {
+        "by": "check"
       }
     },
     {

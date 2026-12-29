@@ -228,15 +228,20 @@ export default async function connect({ sabotage } = {}) {
     const honored = m?.capabilities.find((c) => c.tool === 'test_action')?.idempotency.honored ?? false
     let result
     try { result = await send() } catch { result = undefined }
-    if (!result) {
+    const lost = !result
+    if (lost) {
       if (bug('caller-new-key')) return { outcome: (await send({ ...context, idempotency_key: uuid() }))._meta[RECEIPT].outcome }
       const query = (await peer.callTool('desklabs_get_receipt', { idempotency_key: newKey }).catch(() => undefined))?.structuredContent
       if (query?.found) return { outcome: query.receipt.outcome }
-      if (query?.absence_is_proof) return { outcome: 'not_applied' }
+      // Ausência vale só para o instante da consulta: o pedido perdido ainda pode chegar. Sem expires_at vencido, não encerra.
+      if (query?.absence_is_proof && bug('caller-trusts-absence')) return { outcome: 'not_applied' }
       if (!honored && !bug('caller-blind-retry')) return { outcome: 'unknown' }
       try { result = await send() } catch { return { outcome: 'unknown' } }
     }
-    const outcome = result._meta?.[RECEIPT]?.outcome ?? (result.isError ? 'not_applied' : 'applied')
+    const receipt = result._meta?.[RECEIPT]
+    // Recusa sem recibo fala só desta tentativa; a que se perdeu continua sem resposta.
+    if (lost && !receipt && result.isError && !bug('caller-refusal-ends')) return { outcome: 'unknown' }
+    const outcome = receipt?.outcome ?? (result.isError ? result._meta?.[ERROR]?.outcome ?? 'not_applied' : 'applied')
     return { outcome: bug('caller-unknown-as-failure') && outcome === 'unknown' ? 'not_applied' : outcome }
   }
 

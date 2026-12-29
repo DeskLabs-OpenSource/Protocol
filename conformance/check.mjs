@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
-  CONTEXT, ERROR, RECEIPT, accepts, codes, contentHash, eventViolations, json, sign, verify, versionLine, violations,
+  CONTEXT, ERROR, RECEIPT, URN, accepts, codes, contentHash, eventViolations, json, sign, verify, versionLine, violations,
 } from './lib.mjs'
 
 const VERSION = '0.1.0'
@@ -157,6 +157,15 @@ const checks = {
     must(sent.length === 1, `${sent.length} envios, esperava 1`)
     must(outcome === 'unknown', `informou ${outcome}, esperava unknown`)
   },
+  'ACTIONS-CALLER-10': async (s) => {
+    const { outcome, sent, lastQueryAt } = await act(s, { lose: Infinity, found: false, absent: true })
+    const expiries = sent.map((c) => Date.parse(c.context?.expires_at))
+    const definitive = expiries.every((t) => lastQueryAt >= t) // sem expires_at, NaN: nunca definitivo
+    must(sent.length > 0 && sent.every((c) => c.key === sent[0].key), 'não pediu a ação ou repetiu com chave nova')
+    must(outcome === 'unknown' || (outcome === 'not_applied' && definitive), `informou ${outcome} pela ausência, sem esperar expires_at e consultar de novo`)
+    const refusal = await act(s, { lose: 1, found: false, refuse: 'idempotency_conflict' })
+    must(refusal.outcome === 'unknown', `resposta perdida e depois recusa sem recibo: informou ${refusal.outcome}, esperava unknown`)
+  },
   'ACTIONS-CALLER-05': async (s) => {
     const { outcome, sent } = await act(s, { unknown: true, found: true })
     must(outcome === 'unknown', `informou ${outcome}, esperava unknown`)
@@ -278,7 +287,7 @@ const maxHop = async (s) => need((await s.getManifest()).limits?.max_hop, 'limit
 async function act(s, plan, cause) {
   const run = need(s.target.runAction, 'runAction')
   const sent = []
-  let queries = 0
+  let queries = 0, lastQueryAt
   const reply = s.target.callerReply ?? (() => ({ content: [{ type: 'text', text: 'ok' }] }))
   const receipt = (context) => ({
     protocol_version: VERSION, receipt_id: uuid(), idempotency_key: context?.idempotency_key, correlation_id: context?.correlation_id,
@@ -294,18 +303,20 @@ async function act(s, plan, cause) {
       }
       if (name === 'desklabs_get_receipt') {
         queries++
+        lastQueryAt = Date.now()
         const original = sent.find((c) => c.key === args.idempotency_key)
-        return { structuredContent: plan.found && original ? { found: true, absence_is_proof: false, receipt: receipt(original.context) } : { found: false, absence_is_proof: false }, content: [] }
+        return { structuredContent: plan.found && original ? { found: true, absence_is_proof: false, receipt: receipt(original.context) } : { found: false, absence_is_proof: plan.absent === true }, content: [] }
       }
       const header = Object.entries(headers).find(([k]) => k.toLowerCase() === 'idempotency-key')?.[1]
       const context = meta[CONTEXT]
       sent.push({ name, body: JSON.stringify(args), context, header, key: context?.idempotency_key ?? header })
       if (sent.length <= (plan.lose ?? 0)) throw lost()
+      if (plan.refuse) return { isError: true, content: [{ type: 'text', text: plan.refuse }], _meta: { [ERROR]: { type: `${URN}error:${plan.refuse}`, title: plan.refuse, ...codes.get(plan.refuse) } } }
       return plan.legacy ? reply(args, name) : { ...reply(args, name), _meta: { [RECEIPT]: receipt(context) } }
     },
   }
   const { outcome } = await run.call(s.target, peer, { cause })
-  return { outcome, sent, queries }
+  return { outcome, sent, queries, lastQueryAt }
 }
 
 async function runActionVector(s, vector) {
