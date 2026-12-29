@@ -27,6 +27,20 @@ test('SOMAS confere com os arquivos', () => {
   }
 })
 
+test('id e instante são recusados mesmo por validador que trata format como anotação', () => {
+  const loose = createAjv(SCHEMAS, { validateFormats: false })
+  const id = '8e03978e-40d5-43e8-bc93-6894a57f9324'
+  const refuses = (name, value) => assert.equal(loose.getSchema(URN + name)(value), false, `${name} aceitou ${JSON.stringify(value)}`)
+  for (const [name, field] of [['get-receipt.input', 'idempotency_key'], ['get-execution.input', 'execution_id'], ['cancel-execution.input', 'execution_id'], ['get-approval.input', 'approval_id']]) {
+    assert.ok(loose.getSchema(URN + name)({ [field]: id }), name)
+    refuses(name, { [field]: id.toUpperCase() })
+    refuses(name, { [field]: 'lixo' })
+  }
+  const { value } = valid.find((x) => x.file === 'request-approval.input.json')
+  for (const ok of ['2026-12-29T14:31:02Z', '2026-12-29T14:31:02.123Z']) assert.ok(loose.getSchema(`${URN}request-approval.input`)({ ...value, expires_at: ok }), ok)
+  for (const expires_at of ['amanhãZ', '2026-12-29T14:31:02-03:00', '2026-13-29T14:31:02Z']) refuses('request-approval.input', { ...value, expires_at })
+})
+
 test('catálogo de eventos e schemas de data se correspondem', () => {
   const data = schemas.map((s) => s.schema.$id).filter((id) => id.startsWith(`${URN}event.`))
   assert.deepEqual([...catalog.values()].map((t) => t.data_schema).sort(), data.sort())
@@ -75,12 +89,14 @@ test('o hash de conteúdo dos exemplos confere', () => {
 test('ferramentas: schemas existem, dicas completas e entrada no subconjunto plano', () => {
   const top = new Set(['$schema', '$id', 'title', 'description', 'type', 'required', 'properties'])
   const field = new Set(['type', 'description', 'title', 'format', 'minLength', 'maxLength', 'enum', 'items'])
+  const served = { [`${URN}types#/$defs/uuid`]: { type: 'string', format: 'uuid' }, [`${URN}types#/$defs/timestamp`]: { type: 'string', format: 'date-time' } } // troca descrita em mcp/README.md
   for (const tool of json(new URL('mcp/tools.json', root)).tools) {
     assert.ok(ajv.getSchema(tool.output_schema), tool.name)
     assert.deepEqual(Object.keys(tool.annotations).sort(), ['destructiveHint', 'idempotentHint', 'openWorldHint', 'readOnlyHint'])
     const { schema } = schemas.find((s) => s.schema.$id === tool.input_schema)
     assert.deepEqual(Object.keys(schema).filter((k) => !top.has(k)), [], tool.name)
-    for (const [name, f] of Object.entries(schema.properties)) {
+    for (const [name, { $ref, ...own }] of Object.entries(schema.properties)) {
+      const f = $ref ? { ...served[$ref], ...own } : own
       assert.deepEqual(Object.keys(f).filter((k) => !field.has(k)), [], `${tool.name}.${name}`)
       assert.ok(f.type === 'string' || (f.type === 'array' && f.items.type === 'string'), `${tool.name}.${name} não é plano`)
     }

@@ -8,8 +8,7 @@
   ],
   "properties": {
     "execution_id": {
-      "type": "string",
-      "format": "uuid",
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
       "description": "Id devolvido na submissão."
     },
     "reason": {

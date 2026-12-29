@@ -20,8 +20,8 @@ export function loadSchemas(dir = SCHEMAS) {
   return files(dir).filter((f) => f.endsWith('.schema.json')).map((f) => ({ file: f, schema: json(new URL(f, dir)) }))
 }
 
-export function createAjv(dir = SCHEMAS) {
-  const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false, strictTypes: false })
+export function createAjv(dir = SCHEMAS, options = {}) {
+  const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false, strictTypes: false, ...options })
   addFormats(ajv)
   for (const { schema } of loadSchemas(dir)) ajv.addSchema(schema)
   return ajv

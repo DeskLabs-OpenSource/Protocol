@@ -26,10 +26,13 @@
 [`tools.json`](tools.json) traz nome, descrição, perfil, dicas e o `$id` dos schemas de entrada e saída.
 Sirva só as do perfil que cumpre.
 
-O schema servido em `inputSchema` é uma cópia sem `$id`, e fica num subconjunto plano: objeto com
+O schema servido em `inputSchema` é uma cópia sem `$id`, com o `$ref` de `uuid` trocado por
+`{"type": "string", "format": "uuid"}` e o de `timestamp` por `{"type": "string", "format": "date-time"}`.
+Ela fica num subconjunto plano: objeto com
 propriedades `string`, `number`, `integer`, `boolean` ou lista delas, sem objeto aninhado, `$ref`,
 `oneOf`, `pattern` nem `minimum`. É o que o cliente mais restrito da família aceita; fora disso, ele
-descarta a ferramenta inteira. A validação completa continua no receptor. Convém seguir o mesmo limite
+descarta a ferramenta inteira. A validação completa, pelo schema original, continua no receptor: `format` sozinho não recusa nada em
+muitos validadores. Convém seguir o mesmo limite
 nas ferramentas do próprio produto que outro vá chamar.
 
 `outputSchema` é opcional. Quem servir precisa embutir as referências, porque o cliente não busca URN.

@@ -8,8 +8,7 @@
   ],
   "properties": {
     "idempotency_key": {
-      "type": "string",
-      "format": "uuid",
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
       "description": "Chave usada na ação."
     }
   }

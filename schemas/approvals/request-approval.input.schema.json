@@ -28,8 +28,7 @@
       "description": "sha256:<hex> dos bytes UTF-8 de content."
     },
     "expires_at": {
-      "type": "string",
-      "format": "date-time",
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp",
       "description": "Prazo da decisão, em UTC."
     }
   }

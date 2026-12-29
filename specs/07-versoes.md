@@ -12,6 +12,9 @@ Os dois lados atualizam em dias diferentes, e ninguém coordena. (contrato)
 
 `dataschema` identifica o schema usado por quem emitiu. Quem recebe escolhe pelo `type`.
 
+`format` é só anotação em JSON Schema 2020-12, e muitos validadores não a conferem. Por isso id e
+instante levam `pattern`, e nenhuma regra do perfil depende de `format`. (contrato)
+
 ## Negociação
 
 Compara-se a **linha**, e não o número inteiro: `0.y` enquanto a versão for 0; o número maior a partir
