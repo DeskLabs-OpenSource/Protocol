@@ -19,8 +19,17 @@ vetor, `$max_hop+1` é um acima do teto do manifesto e `$past` é um instante j�
 node conformance/check.mjs --profile <perfil> --target <adaptador.mjs> [--json]
 ```
 
-Confere `core` e o perfil pedido. Saída 0 sem falha, 1 com alguma falha ou sem nada conferido, 2 em erro
-de uso.
+Confere `core` e o perfil pedido.
+
+| Saída | Veredito | Significa |
+|---|---|---|
+| 0 | `conforme` | toda exigência MUST de prova automática passou ou não se aplica |
+| 1 | `não conforme` | alguma exigência falhou |
+| 2 | | erro de uso |
+| 3 | `incompleto` | nada falhou, mas alguma MUST de prova automática não foi medida |
+
+O veredito cobre só a prova automática. As MUST de prova manual saem listadas (`manual` no JSON), e o
+perfil só vai ao manifesto depois da prova de cada uma.
 
 | Resultado | Significa |
 |---|---|
@@ -34,13 +43,15 @@ Use uma instalação de teste: o verificador cria, repete e cancela trabalho de 
 ## O adaptador
 
 Um módulo cujo `default` é uma função, assíncrona ou não, que devolve um objeto. Tudo é opcional; o que
-falta vira `não medido`.
+falta vira `não medido`. Só `action.exclusive`, `otherAction` e `uncertainAction`
+aceitam `false`, que declara que o produto não tem o caso e vira `não se aplica`: por exemplo,
+`uncertainAction: false` quando todo efeito é no próprio banco.
 
 | Membro | O que faz | Perfis |
 |---|---|---|
 | `callTool(name, args, {meta, headers, credential})` | chama a ferramenta MCP com `params._meta = meta` e devolve o `result`, ou `{httpStatus}` se o transporte recusou. `credential`: `valid`, `none`, `other` (outro vínculo) ou `revoked` | todos |
 | `credentials` | lista das credenciais além de `valid` que o adaptador sabe usar | `core`, receptor, execuções |
-| `action` | `{tool, args(), effects(), exclusive}`. `args()` devolve `{first, second}`, dois corpos válidos, diferentes e nunca usados. `effects()` conta os efeitos no mundo. `exclusive: true` se repetir o corpo com outra chave deve ser recusado, como em horário já ocupado | receptor |
+| `action` | `{tool, args(), effects(), exclusive}`. `args()` devolve `{first, second}`, dois corpos válidos, diferentes e nunca usados. `effects()` conta os efeitos no mundo. `exclusive: true` se repetir o corpo com outra chave deve ser recusado, como em horário já ocupado; `false` se não há recurso que se esgote | receptor |
 | `uncertainAction` | `{tool, args(), effects()}` de uma ação cujo provedor não confirma | receptor |
 | `deliverEvent({headers, body})` | entrega os bytes na rota do produto e devolve `{status}` | consumidor |
 | `consumer` | `{secret, source, event(), reactions()}`. `event()` devolve `{type, dataschema, data, subject?}` de um fato a que o produto reage; `reactions()` conta as reações já processadas | consumidor |

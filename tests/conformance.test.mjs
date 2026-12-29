@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { check, conforms, proved, requirements } from '../conformance/check.mjs'
+import { check, conforms, pending, proved, requirements, verdict } from '../conformance/check.mjs'
 import connect from '../conformance/reference/peer.mjs'
 
 const profiles = [...new Set(requirements.map((r) => r.profile))]
@@ -24,9 +24,9 @@ for (const profile of profiles) {
   test(`o par de referência cumpre ${profile}`, async () => {
     const report = await check(profile, await connect())
     assert.deepEqual(report.filter((r) => r.status === 'falhou'), [])
-    const unexpected = report.filter((r) => r.status === 'não medido' && requirements.find((q) => q.id === r.id).proof.by !== 'manual' && r.id !== 'CORE-04')
-    assert.deepEqual(unexpected, [])
-    assert.ok(conforms(report))
+    assert.deepEqual(pending(report, 'check'), [])
+    assert.equal(verdict(report), 'conforme')
+    assert.deepEqual(pending(report, 'manual'), requirements.filter((r) => ['core', profile].includes(r.profile) && r.level === 'MUST' && r.proof.by === 'manual').map((r) => r.id))
   })
 }
 
@@ -118,7 +118,24 @@ test('sem teto de saltos, a delegação também cai', async () => {
 test('adaptador vazio não passa por conforme', async () => {
   const report = await check('actions-receiver', {})
   assert.ok(report.every((r) => r.status === 'não medido'))
-  assert.equal(conforms(report), false)
+  assert.equal(verdict(report), 'incompleto')
+})
+
+test('quem só responde ao manifesto fica incompleto, e não conforme', async () => {
+  for (const profile of profiles.filter((p) => p !== 'core')) {
+    const { callTool, credentials } = await connect()
+    const report = await check(profile, { credentials, callTool: (name, ...rest) => (name === 'desklabs_get_manifest' ? callTool(name, ...rest) : { isError: true, content: [] }) })
+    assert.equal(conforms(report), false, profile)
+    assert.ok(pending(report, 'check').length > 0 || verdict(report) === 'não conforme', profile)
+  }
+})
+
+test('caso que o produto não tem é declarado com false, e não fica pendente', async () => {
+  const peer = await connect()
+  const report = await check('actions-receiver', { ...peer, uncertainAction: false, action: { ...peer.action, exclusive: false } })
+  assert.equal(verdict(report), 'conforme')
+  assert.equal(report.find((r) => r.id === 'ACTIONS-RECEIVER-12').status, 'não se aplica')
+  assert.equal(verdict(await check('events-consumer', { ...peer, deliverEvent: false })), 'incompleto') // só os casos opcionais aceitam false
 })
 
 test('produto que recusa tudo só passa na recusa sem credencial', async () => {
@@ -126,12 +143,16 @@ test('produto que recusa tudo só passa na recusa sem credencial', async () => {
   assert.deepEqual(report.filter((r) => r.status === 'passou').map((r) => r.id), ['CORE-02'])
 })
 
-test('a linha de comando sai com 0, 1 e 2', () => {
+test('a linha de comando sai com 0, 1, 2 e 3', () => {
   const run = (...args) => spawnSync(process.execPath, [path('../conformance/check.mjs'), ...args], { encoding: 'utf8' })
   const good = run('--profile', 'core', '--target', path('../conformance/reference/peer.mjs'), '--json')
   assert.equal(good.status, 0, good.stderr)
   assert.equal(JSON.parse(good.stdout).conforms, true)
   assert.equal(run('--profile', 'core', '--target', path('fixtures/peer-revoked-accepted.mjs')).status, 1)
+  const partial = run('--profile', 'events-consumer', '--target', path('fixtures/peer-manifest-only.mjs'), '--json')
+  assert.equal(partial.status, 3)
+  const { conforms: ok, verdict: word, pending: left, manual } = JSON.parse(partial.stdout)
+  assert.deepEqual([ok, word, left.includes('EVENTS-CONSUMER-06'), manual.includes('EVENTS-CONSUMER-11')], [false, 'incompleto', true, true])
   assert.equal(run('--profile', 'nada', '--target', path('../conformance/reference/peer.mjs')).status, 2)
   assert.equal(run().status, 2)
 })

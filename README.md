@@ -58,7 +58,8 @@ O que o verificador não alcança tem a prova descrita em
    node conformance/check.mjs --profile actions-receiver --target /caminho/adaptador.mjs
    ```
 
-5. Resolva cada `falhou`, anexe a prova de cada `não medido` e só então declare o perfil no manifesto.
+5. Chegue ao veredito `conforme` (saída 0; a 3 é `incompleto`), anexe a prova de cada exigência manual
+   listada e só então declare o perfil no manifesto.
 
 A interface do adaptador está em [`conformance/README.md`](conformance/README.md). Quem não usa
 Node pode seguir os vetores JSON de `conformance/vectors/` no próprio teste.

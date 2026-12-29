@@ -11,7 +11,7 @@ Para o assistente de código que vai adotar este protocolo num produto ou altera
 3. Copie `schemas/` para dentro do produto com `SOMAS`. Não busque schema pela rede em execução.
 4. Escreva o adaptador ([`conformance/README.md`](conformance/README.md)) contra o produto rodando de
    verdade. Adaptador que responde no lugar do produto não prova nada.
-5. Declare no manifesto só o perfil sem `falhou` e com prova para cada `não medido`.
+5. Declare no manifesto só o perfil com veredito `conforme` e com prova para cada exigência manual listada.
 
 Erros que o verificador existe para pegar:
 
