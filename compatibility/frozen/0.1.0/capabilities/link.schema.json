@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:link",
+  "title": "Vínculo, visto por uma credencial",
+  "type": "object",
+  "required": [
+    "id",
+    "granted"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "granted": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+      },
+      "description": "Capacidades concedidas a esta credencial."
+    },
+    "expires_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    }
+  }
+}

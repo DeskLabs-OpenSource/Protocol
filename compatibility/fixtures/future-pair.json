@@ -1,0 +1,151 @@
+{
+  "description": "Par mais novo, dentro e fora da linha 0.1.",
+  "same_line": {
+    "why": "0.1.9 acrescentou campo opcional. Quem fala 0.1.0 ignora o campo e atende.",
+    "request": {
+      "name": "book_slot",
+      "arguments": {
+        "slot": "futuro-1"
+      },
+      "_meta": {
+        "desklabs.protocol/context": {
+          "protocol_version": "0.1.9",
+          "idempotency_key": "8e03978e-40d5-43e8-bc93-6894a57f9324",
+          "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+          "hop": 0,
+          "actor": {
+            "product": "deskvoice",
+            "installation_id": "7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10",
+            "agent": "recepcao"
+          },
+          "priority_hint": "low"
+        }
+      }
+    },
+    "expect": {
+      "served": true,
+      "receipt": true
+    }
+  },
+  "next_line": {
+    "why": "0.2.0 pode ter mudado o sentido. Sem linha em comum, recusa e nada executa.",
+    "request": {
+      "name": "book_slot",
+      "arguments": {
+        "slot": "futuro-2"
+      },
+      "_meta": {
+        "desklabs.protocol/context": {
+          "protocol_version": "0.2.0",
+          "idempotency_key": "00000009-0000-4000-8000-000000000000",
+          "correlation_id": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+          "hop": 0,
+          "actor": {
+            "product": "deskvoice",
+            "installation_id": "7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10",
+            "agent": "recepcao"
+          }
+        }
+      }
+    },
+    "expect": {
+      "served": false,
+      "error": "unsupported_version"
+    }
+  },
+  "manifest": {
+    "why": "Perfil e limite que não existiam em 0.1.0 são ignorados, e a linha em comum é encontrada.",
+    "value": {
+      "protocol": {
+        "version": "0.2.0",
+        "compatible": [
+          "0.2.0",
+          "0.1.0"
+        ],
+        "profiles": [
+          "core",
+          "actions-receiver",
+          "media-exchange"
+        ]
+      },
+      "product": {
+        "name": "deskcomm",
+        "version": "1.0.0"
+      },
+      "installation_id": "3e9a6b52-0d14-4c8e-9b7a-51c2d3e4f506",
+      "link": {
+        "id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+        "granted": [
+          "appointments.book",
+          "appointments.created"
+        ],
+        "expires_at": "2027-06-30T00:00:00Z"
+      },
+      "capabilities": [
+        {
+          "name": "appointments.book",
+          "kind": "action",
+          "version": "1",
+          "tool": "crm_book_appointment",
+          "effect": "reversible",
+          "idempotency": {
+            "honored": true,
+            "ttl_seconds": 86400
+          },
+          "requires_approval": false,
+          "input_schema": {
+            "type": "object",
+            "required": [
+              "starts_at"
+            ],
+            "properties": {
+              "starts_at": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "appointments.created",
+          "kind": "event",
+          "version": "1",
+          "event_type": "desklabs.deskcomm.appointment.created.v1"
+        }
+      ],
+      "limits": {
+        "max_hop": 5,
+        "event_dedup_seconds": 604800,
+        "max_attachments": 3
+      },
+      "region": "br"
+    },
+    "expect": {
+      "valid": true,
+      "accepts": "0.1.0"
+    }
+  },
+  "event": {
+    "why": "Versão nova de um tipo conhecido é tipo desconhecido para quem só fala v1: aceita, registra e não reage.",
+    "value": {
+      "specversion": "1.0",
+      "id": "00000113-0000-4000-8000-000000000000",
+      "source": "urn:desklabs:deskvoice:7d1c0c5e-1f7e-4b53-8f0a-3b1f7f5f2a10:2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+      "type": "desklabs.link.revoked.v2",
+      "time": "2026-12-29T14:31:02Z",
+      "subject": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21",
+      "datacontenttype": "application/json",
+      "dataschema": "urn:desklabs:protocol:0.1:event.link.revoked.v2",
+      "correlationid": "5f0c2c1e-7a0b-4e55-8a57-0d5f6f1b9a10",
+      "hop": 0,
+      "data": {
+        "link": {
+          "id": "2b8d4a0e-90f7-4d6b-a1f4-6f0c2f3f9b21"
+        }
+      }
+    },
+    "expect": {
+      "valid_envelope": true,
+      "known": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:get-manifest.input",
+  "title": "Entrada de desklabs_get_manifest",
+  "type": "object",
+  "properties": {}
+}

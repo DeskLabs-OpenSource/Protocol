@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.approval.approved.v1",
+  "title": "Uma pessoa aprovou",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "state",
+    "content_hash",
+    "decided_by"
+  ],
+  "properties": {
+    "approval_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "state": {
+      "const": "approved"
+    },
+    "content_hash": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/content_hash"
+    },
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "decided_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Id opaco da pessoa."
+    }
+  }
+}

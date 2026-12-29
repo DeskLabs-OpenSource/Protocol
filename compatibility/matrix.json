@@ -1,0 +1,41 @@
+{
+  "description": "O que acontece quando dois produtos falam versões diferentes.",
+  "pairs": [
+    {
+      "caller": "sem protocolo",
+      "receiver": "0.1",
+      "result": "atendido",
+      "how": "sem contexto, a ferramenta funciona como antes; não há recibo"
+    },
+    {
+      "caller": "0.1",
+      "receiver": "sem protocolo",
+      "result": "atendido",
+      "how": "_meta é ignorado; a chave no cabeçalho só protege se aquele receptor já a honrava; perda de resposta vira unknown"
+    },
+    {
+      "caller": "0.1",
+      "receiver": "0.1",
+      "result": "completo",
+      "how": "perfis em comum valem"
+    },
+    {
+      "caller": "0.1 com campo opcional novo",
+      "receiver": "0.1",
+      "result": "completo",
+      "how": "campo desconhecido é ignorado"
+    },
+    {
+      "caller": "0.2",
+      "receiver": "0.1",
+      "result": "recusado",
+      "how": "unsupported_version sem efeito; quem chama pode usar outra linha de compatible"
+    },
+    {
+      "caller": "0.1",
+      "receiver": "0.2 que aceita 0.1",
+      "result": "completo",
+      "how": "compatible inclui 0.1"
+    }
+  ]
+}

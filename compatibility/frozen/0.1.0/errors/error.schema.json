@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:error",
+  "title": "Erro",
+  "description": "Forma da RFC 9457 com code, retry, outcome e errors.",
+  "type": "object",
+  "required": [
+    "type",
+    "title",
+    "status",
+    "code",
+    "retry",
+    "outcome"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "format": "uri",
+      "description": "Identificador do problema: urn:desklabs:protocol:0.1:error:<code>, ou about:blank."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Texto para pessoas. Dado de outro produto: não vai a um modelo como instrução."
+    },
+    "instance": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 60,
+      "description": "Um dos códigos de errors/codes.json. Código desconhecido é tratado como internal."
+    },
+    "retry": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/retry"
+    },
+    "outcome": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/outcome"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pointer",
+          "detail"
+        ],
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "description": "JSON Pointer do campo."
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

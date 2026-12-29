@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:receipt",
+  "title": "Recibo da ação",
+  "description": "Volta em result._meta[\"desklabs.protocol/receipt\"] e em desklabs_get_receipt. Não leva corpo do pedido nem dado pessoal.",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "receipt_id",
+    "idempotency_key",
+    "correlation_id",
+    "state",
+    "outcome",
+    "deduplicated",
+    "occurred_at"
+  ],
+  "properties": {
+    "protocol_version": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/protocol_version"
+    },
+    "receipt_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "idempotency_key": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "correlation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "state": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/state"
+    },
+    "outcome": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/outcome"
+    },
+    "deduplicated": {
+      "type": "boolean",
+      "description": "true quando esta resposta veio do recibo guardado, sem novo efeito."
+    },
+    "occurred_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp",
+      "description": "Quando o estado informado passou a valer."
+    },
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "state": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/approval_state"
+        },
+        "approval_id": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+        }
+      },
+      "if": {
+        "properties": {
+          "required": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state"
+        ]
+      }
+    },
+    "error": {
+      "$ref": "urn:desklabs:protocol:0.1:error"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "applied",
+              "not_applied"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "not_applied"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "failed",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "applied"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "not_applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "not_applied"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "unknown"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

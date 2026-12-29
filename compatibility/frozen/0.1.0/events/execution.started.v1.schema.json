@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.execution.started.v1",
+  "title": "A execução começou",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "state",
+    "outcome"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "capability": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "state": {
+      "const": "working"
+    },
+    "outcome": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/outcome"
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    }
+  }
+}

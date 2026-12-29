@@ -1,0 +1,113 @@
+{
+  "description": "Tipos de evento conhecidos em 0.1.0. O campo emitter diz o estado real na data da versão.",
+  "types": [
+    {
+      "type": "desklabs.execution.started.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.started.v1",
+      "when": "A execução começou",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.input_required.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.input_required.v1",
+      "when": "A execução espera resposta de quem pediu",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.completed.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.completed.v1",
+      "when": "A execução terminou e o efeito é conhecido",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.failed.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.failed.v1",
+      "when": "A execução falhou de vez",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.canceled.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.canceled.v1",
+      "when": "A execução foi cancelada",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.rejected.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.rejected.v1",
+      "when": "A execução foi recusada antes de começar",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.execution.outcome_resolved.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.execution.outcome_resolved.v1",
+      "when": "Um efeito incerto passou a ser conhecido",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.approval.requested.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.approval.requested.v1",
+      "when": "Uma aprovação foi pedida",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.approval.approved.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.approval.approved.v1",
+      "when": "Uma pessoa aprovou",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.approval.denied.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.approval.denied.v1",
+      "when": "Uma pessoa negou",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.approval.expired.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.approval.expired.v1",
+      "when": "O prazo acabou sem decisão",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.approval.canceled.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.approval.canceled.v1",
+      "when": "O pedido de aprovação foi retirado",
+      "emitter": "nenhum produto emite neste formato em 0.1.0"
+    },
+    {
+      "type": "desklabs.link.revoked.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.link.revoked.v1",
+      "when": "O vínculo foi revogado",
+      "emitter": "DeskcommCRM guarda fato equivalente no cursor de módulos (module_disabled, organization_suspended), em outro formato"
+    },
+    {
+      "type": "desklabs.subject.erased.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.subject.erased.v1",
+      "when": "Os dados de uma pessoa foram apagados na origem",
+      "emitter": "DeskcommCRM guarda fato equivalente no cursor de módulos (contact_anonymized), em outro formato"
+    },
+    {
+      "type": "desklabs.deskvoice.call.reported.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.deskvoice.call.reported.v1",
+      "when": "O relatório de uma ligação ficou pronto",
+      "emitter": "DeskVoice emite call.report, em outro formato e sem assinatura"
+    },
+    {
+      "type": "desklabs.deskcomm.appointment.created.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.deskcomm.appointment.created.v1",
+      "when": "Um compromisso foi marcado",
+      "emitter": "DeskcommCRM emite appointment.created por regra de automação, em outro formato"
+    },
+    {
+      "type": "desklabs.deskcomm.appointment.rescheduled.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.deskcomm.appointment.rescheduled.v1",
+      "when": "Um compromisso mudou de horário",
+      "emitter": "DeskcommCRM emite appointment.rescheduled por regra de automação, em outro formato"
+    },
+    {
+      "type": "desklabs.deskcomm.appointment.canceled.v1",
+      "data_schema": "urn:desklabs:protocol:0.1:event.deskcomm.appointment.canceled.v1",
+      "when": "Um compromisso foi cancelado",
+      "emitter": "DeskcommCRM emite appointment.cancelled por regra de automação, em outro formato"
+    }
+  ]
+}

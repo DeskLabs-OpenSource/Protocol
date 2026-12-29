@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:execution",
+  "title": "Execução",
+  "description": "Saída das ferramentas de execução.",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "state",
+    "outcome",
+    "correlation_id",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "capability": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "state": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/state"
+    },
+    "outcome": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/outcome"
+    },
+    "correlation_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "parent_execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid",
+      "description": "Execução de quem delegou, na casa dele."
+    },
+    "created_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "cancel_requested_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "input_request": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "O que quem pediu precisa responder."
+        }
+      }
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    },
+    "budget": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/budget"
+    },
+    "used": {
+      "type": "object",
+      "required": [
+        "unit",
+        "amount"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "urn:desklabs:protocol:0.1:types#/$defs/unit"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "error": {
+      "$ref": "urn:desklabs:protocol:0.1:error"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "applied",
+              "not_applied"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "not_applied"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "failed",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "applied"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "not_applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "not_applied"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "outcome",
+          "error"
+        ],
+        "properties": {
+          "outcome": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "properties": {
+              "outcome": {
+                "const": "unknown"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "const": "input_required"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "input_request"
+        ]
+      }
+    }
+  ]
+}

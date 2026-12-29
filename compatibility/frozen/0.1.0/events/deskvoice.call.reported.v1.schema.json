@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.deskvoice.call.reported.v1",
+  "title": "O relatório de uma ligação ficou pronto",
+  "type": "object",
+  "required": [
+    "call_id",
+    "direction",
+    "started_at",
+    "call_outcome"
+  ],
+  "properties": {
+    "call_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "agent_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ]
+    },
+    "started_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "ended_at": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/timestamp"
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_reason": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "call_outcome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "examples": [
+        "booked",
+        "callback_requested",
+        "message_taken",
+        "not_interested",
+        "info_only",
+        "unknown"
+      ],
+      "description": "Resultado da conversa, no vocabulário do DeskVoice. Não é o outcome do protocolo."
+    }
+  }
+}

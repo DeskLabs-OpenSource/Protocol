@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.link.revoked.v1",
+  "title": "O vínculo foi revogado",
+  "type": "object",
+  "required": [
+    "link_id",
+    "reason"
+  ],
+  "properties": {
+    "link_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "person",
+        "expired",
+        "organization_suspended",
+        "product_disabled"
+      ]
+    }
+  }
+}

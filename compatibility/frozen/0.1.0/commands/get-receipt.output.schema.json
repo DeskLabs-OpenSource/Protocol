@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:get-receipt.output",
+  "title": "Saída de desklabs_get_receipt",
+  "type": "object",
+  "required": [
+    "found",
+    "absence_is_proof"
+  ],
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "receipt": {
+      "$ref": "urn:desklabs:protocol:0.1:receipt"
+    },
+    "absence_is_proof": {
+      "type": "boolean",
+      "description": "true só se a chave é gravada de forma durável antes de qualquer efeito e o recibo ainda não pode ter vencido. Aí a ausência prova que nada começou até o instante da consulta."
+    }
+  },
+  "if": {
+    "required": [
+      "found"
+    ],
+    "properties": {
+      "found": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "receipt"
+    ]
+  },
+  "else": {
+    "properties": {
+      "receipt": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.execution.outcome_resolved.v1",
+  "title": "Um efeito incerto passou a ser conhecido",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "state",
+    "outcome",
+    "resolved_by"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "capability": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "state": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/state"
+    },
+    "outcome": {
+      "enum": [
+        "applied",
+        "not_applied"
+      ]
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    },
+    "resolved_by": {
+      "type": "string",
+      "enum": [
+        "query",
+        "retry",
+        "person"
+      ]
+    }
+  }
+}

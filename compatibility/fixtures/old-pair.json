@@ -1,0 +1,30 @@
+{
+  "description": "Par anterior ao protocolo, nos dois papéis.",
+  "caller": {
+    "why": "Produto antigo chama a ferramenta sem _meta. O receptor novo atende como antes.",
+    "request": {
+      "name": "book_slot",
+      "arguments": {
+        "slot": "antigo-1"
+      }
+    },
+    "expect": {
+      "served": true,
+      "receipt": false
+    }
+  },
+  "receiver": {
+    "why": "Receptor antigo ignora _meta, não tem as ferramentas desklabs_* e devolve resultado sem recibo. Quem chama não conclui falha.",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "ok"
+        }
+      ]
+    },
+    "expect": {
+      "receipt": false
+    }
+  }
+}

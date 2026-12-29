@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:event.execution.rejected.v1",
+  "title": "A execução foi recusada antes de começar",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "state",
+    "outcome",
+    "error"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/uuid"
+    },
+    "capability": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/capability_name"
+    },
+    "state": {
+      "const": "rejected"
+    },
+    "outcome": {
+      "const": "not_applied"
+    },
+    "resource": {
+      "$ref": "urn:desklabs:protocol:0.1:types#/$defs/resource"
+    },
+    "error": {
+      "$ref": "urn:desklabs:protocol:0.1:error"
+    }
+  }
+}

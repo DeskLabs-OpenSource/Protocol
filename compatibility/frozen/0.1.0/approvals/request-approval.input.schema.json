@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:desklabs:protocol:0.1:request-approval.input",
+  "title": "Entrada de desklabs_request_approval",
+  "type": "object",
+  "required": [
+    "title",
+    "content",
+    "content_hash",
+    "expires_at"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "description": "Texto inteiro que a pessoa vai ler. Se não couber, o pedido é recusado, nunca cortado."
+    },
+    "content_hash": {
+      "type": "string",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "sha256:<hex> dos bytes UTF-8 de content."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Prazo da decisão, em UTC."
+    }
+  }
+}
