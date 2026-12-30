@@ -79,12 +79,19 @@ Node pode seguir os vetores JSON de `conformance/vectors/` no próprio teste.
 - Schemas, exemplos, vetores e verificador: exercitados por `npm test`, contra um par de referência em
   memória e variantes sabotadas dele.
 - Entre dois produtos reais: **adoção parcial, só na agenda**, e nenhum perfil declarado. O DeskcommCRM devolve
-  recibo e manifesto ([PR 7375](https://github.com/melgarafael/DeskcommCRM/pull/7375)), e o DeskVoice manda o
-  contexto e consulta o recibo ([PR 868](https://github.com/DeskLabs-OpenSource/DeskVoice/pull/868)). Os dois
+  recibo e manifesto desde a 1.182.0 ([PR 7375](https://github.com/melgarafael/DeskcommCRM/pull/7375)), e o
+  DeskVoice manda o contexto e consulta o recibo desde a 0.77.0
+  ([PR 868](https://github.com/DeskLabs-OpenSource/DeskVoice/pull/868)). Nenhum exige o outro. Os dois
   conversaram por HTTP numa bancada com banco de verdade e dados sintéticos: resposta perdida, repetição, token
   revogado e processo morto. Em instalação de uso diário: não medido. O estado de cada adoção está no pull request.
-- Verificador contra produto real: já rodou contra o conector de agenda do DeskVoice, com o receptor falso, e nem
-  toda exigência passou. Nenhum produto tem veredito `conforme`.
+- Verificador contra produto real, em 30/12/2026. **DeskVoice 0.77.0,** conector de agenda com o receptor falso:
+  passou nas provas automáticas de quem chama (`ACTIONS-CALLER`; a 06 não se aplica). Nem todas as do `core` foram
+  medidas, e faltam as manuais: o veredito é `incompleto`. **DeskcommCRM,** agenda, no código que saiu na 1.182.0:
+  não cumpre três. CORE-07 (não declara o perfil) e ACTIONS-RECEIVER-13 (o recibo é da organização, e não do
+  vínculo) estão nos
+  [limites do produto](https://github.com/melgarafael/DeskcommCRM/blob/v1.182.0/docs/integracao/protocolo-desklabs.md).
+  Na 12, a repetição não executa de novo; falta o recibo incerto poder ser consultado depois, na agenda externa.
+  Nenhum produto tem veredito `conforme`.
 - Outra linguagem: os exemplos deram o mesmo resultado num validador em Python. Não há implementação fora do JavaScript.
 - Eventos: nenhum produto emite no formato do perfil. O campo `emitter` de
   [`schemas/events/catalog.json`](schemas/events/catalog.json) diz o que existe hoje para cada tipo.
