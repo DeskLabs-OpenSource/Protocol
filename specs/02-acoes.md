@@ -72,7 +72,8 @@ resposta: conexão recusada na repetição não desfaz a dúvida da primeira. (c
 
 ```text
 resposta chegou com recibo?
-├─ sim: outcome applied ou not_applied ........ fim
+├─ sim: applied, ou not_applied já terminal ... fim
+│       not_applied com state aberto .......... ainda pode sair: acompanhar pelo recibo
 │       outcome unknown ....................... consultar mais tarde
 └─ não: o efeito é unknown
    ├─ o receptor tem desklabs_get_receipt? consultar pela chave
